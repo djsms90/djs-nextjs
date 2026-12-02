@@ -104,7 +104,7 @@ nav {
   backdrop-filter: blur(8px); transition: transform 0.3s ease; overflow: visible;
 }
 nav.nav-hidden { transform: translateY(-100%); }
-nav img { height: 80px; }
+nav img { height: 100px; }
 .nav-links { display: flex; gap: 32px; align-items: center; }
 .nav-links a { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.9); text-decoration: none; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.2s; }
 .nav-links a:not(.nav-cta):hover { color: var(--white); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -114,7 +114,7 @@ nav img { height: 80px; }
 /* HERO */
 .hero {
   min-height: 100vh; display: flex; align-items: center;
-  position: relative; overflow: hidden; padding: 120px 48px 80px;
+  position: relative; overflow: hidden; padding: 140px 48px 80px;
 }
 .hero-bg {
   position: absolute; inset: 0;
@@ -491,8 +491,8 @@ footer p { font-size:12px; color:var(--text-light); }
   nav { padding:14px 20px; }
   .nav-links { display:none; }
   .hamburger { display:flex; }
-  nav img { height:64px; }
-  .hero { padding:100px 16px 48px; }
+  nav img { height:80px; }
+  .hero { padding:110px 16px 48px; }
   .hero-inner { grid-template-columns:1fr; gap:32px; }
   .hero-card { display:none; }
   .myths { padding:56px 20px; }
