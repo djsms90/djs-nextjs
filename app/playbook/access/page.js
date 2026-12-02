@@ -20,7 +20,7 @@ const pillars = [
     steps: [
       {
         title: 'Positioning Audit',
-        desc: <>Audit how your brand currently appears across every platform. Start by searching your name on <ExtLink href="https://www.google.com">Google</ExtLink>, then check your <ExtLink href="https://business.google.com">Google Business Profile</ExtLink> and <ExtLink href="https://www.linkedin.com">LinkedIn</ExtLink>. Most professionals are surprised by how much inconsistency exists — different bios, varying visuals, mismatched messaging.</>,
+        desc: <>Audit how your brand currently appears across every platform. Start by searching your name on <ExtLink href="https://www.google.com">Google</ExtLink>, then check your <ExtLink href="https://business.google.com">Google Business Profile</ExtLink> and <ExtLink href="https://www.linkedin.com">LinkedIn</ExtLink>. Most professionals are surprised by how much inconsistency exists: different bios, varying visuals, mismatched messaging.</>,
         note: null,
       },
       {
@@ -40,7 +40,7 @@ const pillars = [
       },
       {
         title: 'AI Visibility Check',
-        desc: <>Your brand is not just what Google shows — it is what AI tells people. Search your name and business in <ExtLink href="https://chatgpt.com">ChatGPT</ExtLink>, <ExtLink href="https://www.perplexity.ai">Perplexity</ExtLink>, and <ExtLink href="https://gemini.google.com">Google Gemini</ExtLink>. If you do not show up, AI search engines have no data to reference about you. Consistent, structured content across your website and profiles is how you get cited.</>,
+        desc: <>Your brand is not just what Google shows. It is what AI tells people. Search your name and business in <ExtLink href="https://chatgpt.com">ChatGPT</ExtLink>, <ExtLink href="https://www.perplexity.ai">Perplexity</ExtLink>, and <ExtLink href="https://gemini.google.com">Google Gemini</ExtLink>. If you do not show up, AI search engines have no data to reference about you. Consistent, structured content across your website and profiles is how you get cited.</>,
         note: null,
       },
       {
@@ -64,23 +64,23 @@ const pillars = [
     steps: [
       {
         title: 'Website Performance Audit',
-        desc: <>Before scaling traffic, fix the foundation. Run your site through <ExtLink href="https://pagespeed.web.dev">Google PageSpeed Insights</ExtLink> to check speed, and test mobile experience with <ExtLink href="https://developer.chrome.com/docs/lighthouse/overview">Google Lighthouse</ExtLink>. Page speed, mobile responsiveness, navigation clarity, broken links — all of it signals unreliability to search engines and prospects.</>,
+        desc: <>Before scaling traffic, fix the foundation. Run your site through <ExtLink href="https://pagespeed.web.dev">Google PageSpeed Insights</ExtLink> to check speed, and test mobile experience with <ExtLink href="https://developer.chrome.com/docs/lighthouse/overview">Google Lighthouse</ExtLink>. Page speed, mobile responsiveness, navigation clarity, broken links. All of it signals unreliability to search engines and prospects.</>,
         note: null,
       },
       {
         title: 'SEO Built to Convert',
-        desc: <>We build SEO around buyer intent — the exact searches people make when they are ready to hire someone. Use <ExtLink href="https://search.google.com/search-console">Google Search Console</ExtLink> to see what queries bring traffic, and tools like <ExtLink href="https://ahrefs.com/free-seo-tools">Ahrefs Free Tools</ExtLink> or <ExtLink href="https://www.semrush.com">SEMrush</ExtLink> to research keywords with buying intent. Not vanity keywords. Not traffic for traffic's sake.</>,
+        desc: <>We build SEO around buyer intent, the exact searches people make when they are ready to hire someone. Use <ExtLink href="https://search.google.com/search-console">Google Search Console</ExtLink> to see what queries bring traffic, and tools like <ExtLink href="https://ahrefs.com/free-seo-tools">Ahrefs Free Tools</ExtLink> or <ExtLink href="https://www.semrush.com">SEMrush</ExtLink> to research keywords with buying intent. Not vanity keywords. Not traffic for traffic's sake.</>,
         note: null,
       },
       {
-        title: 'AEO — Answer Engine Optimization',
+        title: 'AEO: Answer Engine Optimization',
         desc: <>AI search engines like <ExtLink href="https://chatgpt.com">ChatGPT</ExtLink>, <ExtLink href="https://www.perplexity.ai">Perplexity</ExtLink>, and <ExtLink href="https://gemini.google.com">Google Gemini</ExtLink> pull answers from structured, authoritative content. AEO is about making sure YOUR business gets cited when someone asks an AI "who is the best [your service] in [your city]?" This means FAQ sections with clear answers, structured data markup, and content that directly answers the questions your ideal clients ask.</>,
         note: 'Traditional SEO gets you found on Google. AEO gets you cited by AI. The businesses that do both dominate their market. We build content strategies that cover both channels.',
       },
       {
-        title: 'GEO — Generative Engine Optimization',
-        desc: <>GEO takes AEO further. While AEO focuses on getting cited, GEO is about shaping HOW AI presents your business. This means publishing authoritative, well-structured content with statistics, credentials, and clear expertise signals. When <ExtLink href="https://www.google.com/search?q=google+ai+overviews">Google AI Overviews</ExtLink> summarize results, your content should be what they reference. Focus on E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) — the same signals Google and AI models use to decide who to cite.</>,
-        note: 'AI is not replacing search — it is adding a layer on top. The professionals who invest in GEO now will have a compounding advantage as AI search adoption accelerates. We help clients structure their content for both traditional and AI-powered discovery.',
+        title: 'GEO: Generative Engine Optimization',
+        desc: <>GEO takes AEO further. While AEO focuses on getting cited, GEO is about shaping HOW AI presents your business. This means publishing authoritative, well-structured content with statistics, credentials, and clear expertise signals. When <ExtLink href="https://www.google.com/search?q=google+ai+overviews">Google AI Overviews</ExtLink> summarize results, your content should be what they reference. Focus on E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness), the same signals Google and AI models use to decide who to cite.</>,
+        note: 'AI is not replacing search. It is adding a layer on top. The professionals who invest in GEO now will have a compounding advantage as AI search adoption accelerates. We help clients structure their content for both traditional and AI-powered discovery.',
       },
       {
         title: 'Conversion Path Optimization',
@@ -94,8 +94,8 @@ const pillars = [
       },
       {
         title: 'Continuous Testing and Compounding Results',
-        desc: 'Optimization is not a one-time project. Weekly performance reviews, A/B testing, and iterative improvements based on real data — that is how small gains compound into serious revenue.',
-        note: 'Every week, the system gets sharper. Not a one-time setup — a machine that keeps improving until revenue climbs.',
+        desc: 'Optimization is not a one-time project. Weekly performance reviews, A/B testing, and iterative improvements based on real data. That is how small gains compound into serious revenue.',
+        note: 'Every week, the system gets sharper. Not a one-time setup. A machine that keeps improving until revenue climbs.',
       },
     ],
     wins: [
@@ -109,11 +109,11 @@ const pillars = [
   {
     num: '03',
     title: 'Outreach',
-    intro: 'Visibility without strategy is noise. Outreach means reaching the right people, on the right platforms, with the right message — and doing it consistently enough that your pipeline never dries up.',
+    intro: 'Visibility without strategy is noise. Outreach means reaching the right people, on the right platforms, with the right message, and doing it consistently enough that your pipeline never dries up.',
     steps: [
       {
         title: 'Audience Intelligence',
-        desc: 'Know exactly who your ideal client is before spending a dollar. Not just demographically — psychographically. What do they search for? What problems keep them up at night? Where do they spend time online?',
+        desc: 'Know exactly who your ideal client is before spending a dollar. Not just demographically, but psychographically. What do they search for? What problems keep them up at night? Where do they spend time online?',
         note: 'We do not assume we know your audience. We research it. That research drives every targeting decision in your campaigns.',
       },
       {
@@ -123,18 +123,18 @@ const pillars = [
       },
       {
         title: 'Precision-Targeted Paid Campaigns',
-        desc: <>When the audience is warm and the targeting is precise, paid campaigns perform. We run campaigns across <ExtLink href="https://business.facebook.com/adsmanager">Meta Ads</ExtLink>, <ExtLink href="https://ads.google.com">Google Ads</ExtLink>, <ExtLink href="https://www.linkedin.com/campaignmanager">LinkedIn Campaign Manager</ExtLink>, and <ExtLink href="https://ads.tiktok.com">TikTok Ads</ExtLink> — always with clear objectives, defined audiences, and performance tracking from day one.</>,
+        desc: <>When the audience is warm and the targeting is precise, paid campaigns perform. We run campaigns across <ExtLink href="https://business.facebook.com/adsmanager">Meta Ads</ExtLink>, <ExtLink href="https://ads.google.com">Google Ads</ExtLink>, <ExtLink href="https://www.linkedin.com/campaignmanager">LinkedIn Campaign Manager</ExtLink>, and <ExtLink href="https://ads.tiktok.com">TikTok Ads</ExtLink>, always with clear objectives, defined audiences, and performance tracking from day one.</>,
         note: 'We do not measure success by impressions or clicks. We measure by qualified leads and cost-per-acquisition.',
       },
       {
         title: 'Webinars and High-Value Lead Magnets',
         desc: 'A warmed-up prospect who has consumed your content, attended your webinar, or downloaded your guide is exponentially more likely to convert than someone who has never encountered your brand.',
-        note: 'The BOOST365 Playbook itself is a lead magnet — a tool valuable enough that professionals download it willingly, entering an ecosystem where they learn more and eventually engage.',
+        note: 'The BOOST365 Playbook itself is a lead magnet. A tool valuable enough that professionals download it willingly, entering an ecosystem where they learn more and eventually engage.',
       },
       {
         title: 'Social Media Strategy and Execution',
         desc: 'The right platform, the right format, the right cadence, and a consistent message that builds over time. We manage the execution so you can focus on your work.',
-        note: 'We manage social media for clients across real estate, mortgage, and professional services — with content that builds authority, not just engagement metrics.',
+        note: 'We manage social media for clients across real estate, mortgage, and professional services, with content that builds authority, not just engagement metrics.',
       },
     ],
     wins: [
@@ -142,7 +142,7 @@ const pillars = [
       'Identify one strategic partner in an adjacent niche and reach out this week.',
       'Post one piece of genuinely useful educational content on your best platform.',
       <>Launch a simple retargeting campaign on <ExtLink href="https://business.facebook.com/adsmanager">Meta Ads Manager</ExtLink> targeting website visitors from the last 30 days.</>,
-      'Create a simple lead magnet — a checklist, guide, or template — and offer it for an email.',
+      'Create a simple lead magnet (a checklist, guide, or template) and offer it for an email.',
     ],
   },
   {
@@ -157,12 +157,12 @@ const pillars = [
       },
       {
         title: 'High-Converting Landing Pages',
-        desc: 'A landing page has one job: move the visitor to the next step. One action. One offer. One conversion goal. Most professionals\' landing pages try to do too much — and end up doing nothing.',
+        desc: 'A landing page has one job: move the visitor to the next step. One action. One offer. One conversion goal. Most professionals\' landing pages try to do too much and end up doing nothing.',
         note: 'Every landing page we build is designed to qualify and convert, not just inform. We test until conversion rates reach and exceed industry benchmarks.',
       },
       {
         title: 'Automated Email Sequences',
-        desc: 'A prospect downloads your lead magnet at 11pm and your follow-up sequence starts immediately — without you lifting a finger. That is what automation does. The money is in the follow-up.',
+        desc: 'A prospect downloads your lead magnet at 11pm and your follow-up sequence starts immediately, without you lifting a finger. That is what automation does. The money is in the follow-up.',
         note: null,
       },
       {
@@ -173,11 +173,11 @@ const pillars = [
       {
         title: 'Automation and Delegation Framework',
         desc: 'Stop being the bottleneck. Everything before the closing conversation can and should be systematized. We help clients identify what to delegate, what to automate, and where to stay personally involved.',
-        note: 'The clients who scale fastest are the ones who stop being the bottleneck. We help you build the system so the system runs — and you run the business.',
+        note: 'The clients who scale fastest are the ones who stop being the bottleneck. We help you build the system so the system runs and you run the business.',
       },
     ],
     wins: [
-      <>Set up a 3-email welcome sequence using <ExtLink href="https://www.hubspot.com/products/marketing/email">HubSpot Email</ExtLink> or <ExtLink href="https://mailchimp.com">Mailchimp</ExtLink> — even a simple one beats silence.</>,
+      <>Set up a 3-email welcome sequence using <ExtLink href="https://www.hubspot.com/products/marketing/email">HubSpot Email</ExtLink> or <ExtLink href="https://mailchimp.com">Mailchimp</ExtLink>. Even a simple one beats silence.</>,
       'Audit your landing page. Does it have one clear CTA or multiple? Remove everything that is not that one action.',
       <>Set up <ExtLink href="https://www.hubspot.com/products/sales/schedule-meeting">calendar booking automation</ExtLink>. Stop scheduling manually.</>,
       'Create one piece of gated content valuable enough to exchange for an email address.',
@@ -192,7 +192,7 @@ const pillars = [
       {
         title: 'Baseline Measurement',
         desc: <>Before optimizing anything, establish baselines. Open <ExtLink href="https://analytics.google.com">Google Analytics</ExtLink> and <ExtLink href="https://search.google.com/search-console">Google Search Console</ExtLink>. Where is traffic coming from? What is the current conversion rate? Which content is performing? Without baselines, you have no way to know if improvements are real.</>,
-        note: 'We start every engagement with a baseline audit so every optimization has a measurable starting point. No guessing what is working — we document it.',
+        note: 'We start every engagement with a baseline audit so every optimization has a measurable starting point. No guessing what is working. We document it.',
       },
       {
         title: 'Platform Performance Analysis',
@@ -201,8 +201,8 @@ const pillars = [
       },
       {
         title: 'Conversion Tracking',
-        desc: 'At which step are prospects dropping off? Which email subject line performs best? Which landing page variant converts higher? Funnel-level tracking answers these questions — not just the final conversion number.',
-        note: 'We track the full funnel, not just the bottom. That is how we find the leaks — and fix them before they cost you another month of lost conversions.',
+        desc: 'At which step are prospects dropping off? Which email subject line performs best? Which landing page variant converts higher? Funnel-level tracking answers these questions, not just the final conversion number.',
+        note: 'We track the full funnel, not just the bottom. That is how we find the leaks and fix them before they cost you another month of lost conversions.',
       },
       {
         title: 'ROI Reporting',
