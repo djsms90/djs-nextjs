@@ -11,16 +11,16 @@
     "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
-    "next": "16.4.3",
-    "nodemailer": "^8.0.8",
+    "next": "16.5.0",
+    "nodemailer": "^10.6.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "sharp": "^0.34.5"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.5.0",
     "tailwindcss": "^4"
   }
 }
