@@ -46,7 +46,7 @@ export default function SiteNav() {
     <>
       <nav ref={navRef} role="navigation" aria-label="Main navigation">
         <Link href="/" aria-label="DJS Marketing Services home">
-          <Image src="/logo-main-hq.jpg" alt="DJS Marketing Services" width={200} height={200} priority style={{ height: '100px', width: '100px', display: 'block' }} />
+          <Image src="/logo-nav-hq.jpg" alt="DJS Marketing Services" width={200} height={200} priority style={{ height: '100px', width: '100px', display: 'block' }} />
         </Link>
         <button
           className={`hamburger${open ? ' open' : ''}`}

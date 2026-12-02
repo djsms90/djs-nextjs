@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { fetchPosts } from '../../../lib/instagram'
 
+export const dynamic = 'force-dynamic'
+
 // Public list of the latest posts for the homepage feed.
 // Image URLs point at our own /api/instagram/image/<id> route so visitors'
 // browsers never request anything from Instagram/Meta directly.
@@ -16,6 +18,6 @@ export async function GET() {
         src: `/api/instagram/image/${p.id}`,
       })),
     },
-    { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } }
+    { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=3600' } }
   )
 }
