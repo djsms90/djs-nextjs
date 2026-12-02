@@ -1,12 +1,15 @@
 'use client'
 import SiteFooter from '../components/SiteFooter'
 import { useEffect, useState } from 'react'
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
 import SiteNav from '../components/SiteNav'
-import Quiz from '../components/Quiz'
-import InstagramFeed from '../components/InstagramFeed'
 import blogPosts from '../data/blog-posts'
+
+// Lazy-load below-the-fold components to reduce initial JS bundle
+const Quiz = dynamic(() => import('../components/Quiz'), { ssr: false })
+const InstagramFeed = dynamic(() => import('../components/InstagramFeed'), { ssr: false })
 
 const logos = [
   { src: '/logo-ilumni.jpg',      alt: 'The Ilumni Institute', href: 'https://www.ilumniinstitute.com/' },

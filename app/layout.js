@@ -129,6 +129,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${bebas.variable} ${inter.variable}`}>
       <head>
+        {/* Preconnect to third-party origins for faster resource loading */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://connect.facebook.net" />
+        <link rel="dns-prefetch" href="https://meetings-na2.hubspot.com" />
         {/* Schema.org — Organization */}
         <script
           type="application/ld+json"

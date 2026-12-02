@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 export const BOOKING_URL = 'https://meetings-na2.hubspot.com/sweis'
 
@@ -45,8 +46,7 @@ export default function SiteNav() {
     <>
       <nav ref={navRef} role="navigation" aria-label="Main navigation">
         <Link href="/" aria-label="DJS Marketing Services home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-nav.jpg" alt="DJS Marketing Services" style={{ height: '56px', width: 'auto', display: 'block' }} />
+          <Image src="/logo-nav.jpg" alt="DJS Marketing Services" width={80} height={80} priority style={{ height: '80px', width: '80px', display: 'block' }} />
         </Link>
         <button
           className={`hamburger${open ? ' open' : ''}`}

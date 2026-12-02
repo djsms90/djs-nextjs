@@ -1,5 +1,23 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async headers() {
+    return [
+      {
+        // Cache static assets (images, fonts, icons) for 1 year
+        source: '/:all*(svg|jpg|jpeg|png|webp|ico|woff|woff2)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
+        // Cache JS and CSS chunks for 1 year (they are content-hashed by Next.js)
+        source: '/_next/static/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+    ]
+  },
   async redirects() {
     return [
       // Old static HTML pages → new Next.js routes
