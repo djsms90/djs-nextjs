@@ -6,7 +6,7 @@ import PrivacyChoicesLink from './PrivacyChoicesLink'
 export default function SiteFooter() {
   return (
     <footer>
-      <Link href="/"><Image src="/logo-footer.jpg" alt="DJS Marketing Services" width={260} height={72} style={{ height:'72px', width:'auto' }} /></Link>
+      <Link href="/"><Image src="/logo-main-hq.jpg" alt="DJS Marketing Services" width={260} height={260} style={{ height:'72px', width:'auto' }} /></Link>
       <div className="footer-contact">
         <p>© {new Date().getFullYear()}{' '}DJS Marketing Services. All Rights Reserved. &nbsp;|&nbsp; <a href="/privacy-policy" style={{ color:'var(--blue)', textDecoration:'none' }}>Privacy Policy</a> &nbsp;|&nbsp; <a href="/terms" style={{ color:'var(--blue)', textDecoration:'none' }}>Terms & Conditions</a> &nbsp;|&nbsp; <PrivacyChoicesLink style={{ color:'var(--blue)' }} /></p>
         <p><a href="/about">About</a> &nbsp;|&nbsp; <a href="/industries/real-estate">Real Estate</a> &nbsp;|&nbsp; <a href="/industries/legal">Legal</a> &nbsp;|&nbsp; <a href="/industries/mortgage">Mortgage</a> &nbsp;|&nbsp; <a href="/blog">Blog</a></p>
