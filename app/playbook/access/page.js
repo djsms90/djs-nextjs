@@ -157,7 +157,7 @@ const pillars = [
       },
       {
         title: 'High-Converting Landing Pages',
-        desc: 'A landing page has one job: move the visitor to the next step. One action. One offer. One conversion goal. Most professionals' landing pages try to do too much — and end up doing nothing.',
+        desc: 'A landing page has one job: move the visitor to the next step. One action. One offer. One conversion goal. Most professionals\' landing pages try to do too much — and end up doing nothing.',
         note: 'Every landing page we build is designed to qualify and convert, not just inform. We test until conversion rates reach and exceed industry benchmarks.',
       },
       {
