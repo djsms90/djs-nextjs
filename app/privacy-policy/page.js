@@ -15,7 +15,7 @@ export default function PrivacyPolicy() {
     <>
       <SiteNav />
 
-      <main style={{ maxWidth:'860px', margin:'0 auto', padding:'120px 48px 80px', fontFamily:'Inter, sans-serif', color:'#111', lineHeight:'1.8' }}>
+      <main style={{ maxWidth:'860px', margin:'0 auto', padding:'150px 48px 80px', fontFamily:'Inter, sans-serif', color:'#111', lineHeight:'1.8' }}>
         <h1 style={{ fontFamily:"var(--font-bebas), 'Bebas Neue', sans-serif", fontSize:'clamp(40px,6vw,72px)', color:'#111', marginBottom:'8px', lineHeight:'1' }}>Privacy Policy</h1>
         <p style={{ fontSize:'14px', color:'var(--text-light)', marginBottom:'48px' }}>Last updated: {updated}</p>
 

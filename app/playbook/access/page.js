@@ -400,7 +400,7 @@ export default function PlaybookAccessPage() {
           background: linear-gradient(135deg, #0467b1 0%, #035a9e 40%, #024d8a 70%, #0467b1 100%);
           background-size: 400% 400%;
           animation: pbaGradient 8s ease infinite;
-          padding: 120px 48px 48px;
+          padding: 150px 48px 48px;
           text-align: center;
           position: relative;
           overflow: hidden;
@@ -579,7 +579,7 @@ export default function PlaybookAccessPage() {
 
         /* ===== MOBILE ===== */
         @media (max-width: 768px) {
-          .pba-hero { padding: 100px 20px 40px; }
+          .pba-hero { padding: 120px 20px 40px; }
           .pba-hero h1 { font-size: 36px; }
           .pba-tabbar { padding: 0 8px; }
           .pba-tab { padding: 14px 12px; font-size: 11px; }
