@@ -20,6 +20,7 @@
   --text-mid: #444444;
   --text-light: #6b6b6b;
   --border: #e0e8f0;
+  --nav-blue: rgb(3,103,178); /* matches the background of /logo-nav-hq.jpg */
   /* Height of the fixed site nav: logo + vertical padding + 2px gold border.
      Every page offsets its first section by this, so content never sits under the bar. */
   --nav-logo: 100px;
@@ -104,11 +105,12 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-
 /* NAV */
 nav {
   position: fixed; top: var(--hello-h, 0px); left: 0; right: 0; z-index: 100;
-  background: rgba(4,103,177,0.97);
+  /* Solid and exactly the logo JPG's baked-in blue, so the logo has no visible square */
+  background: var(--nav-blue);
   border-bottom: 2px solid var(--gold);
   padding: var(--nav-pad-y) 48px; min-height: 0;
   display: flex; align-items: center; justify-content: space-between;
-  backdrop-filter: blur(8px); transition: transform 0.3s ease, top 0.4s ease; overflow: visible;
+  transition: transform 0.3s ease, top 0.4s ease; overflow: visible;
 }
 nav.nav-hidden { transform: translateY(-100%); }
 nav img { height: var(--nav-logo); width: auto; display: block; }
