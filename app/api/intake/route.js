@@ -1,47 +1,62 @@
 import { NextResponse } from 'next/server'
-import nodemailer from 'nodemailer'
+import { timingSafeEqual } from 'node:crypto'
+import { createTransport, escapeHtml, clean, oneLine, isEmail } from '../../../lib/email'
 
-const BEARER_TOKEN = process.env.INTAKE_WEBHOOK_TOKEN || '2402d626c618781ac19eae1093141696d7eb1aef462b1a9264cfe263f414c9bb'
+const MAX_FIELDS = 60
+const MAX_KEY = 100
+const MAX_VALUE = 4000
+
+function tokenMatches(header, token) {
+  const expected = Buffer.from(`Bearer ${token}`)
+  const given = Buffer.from(header)
+  return given.length === expected.length && timingSafeEqual(given, expected)
+}
 
 export async function POST(req) {
+  // The token lives only in the INTAKE_WEBHOOK_TOKEN environment variable.
+  const token = process.env.INTAKE_WEBHOOK_TOKEN
+  if (!token) {
+    console.error('Intake webhook: INTAKE_WEBHOOK_TOKEN is not set')
+    return NextResponse.json({ error: 'Not configured' }, { status: 500 })
+  }
+  if (!tokenMatches(req.headers.get('authorization') || '', token)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  let data
   try {
-    // Auth check — same token as Hetzner
-    const auth = req.headers.get('authorization') || ''
-    if (auth !== `Bearer ${BEARER_TOKEN}`) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
+    data = await req.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
+  }
+  const submission = data?.submission || data
+  if (!submission || typeof submission !== 'object' || Array.isArray(submission)) {
+    return NextResponse.json({ error: 'Invalid submission' }, { status: 400 })
+  }
 
-    const data = await req.json()
-    const submission = data.submission || data
+  try {
     const receivedAt = new Date().toISOString()
-
-    // Build email rows from all fields
-    const fieldRows = Object.entries(submission)
+    const fields = Object.entries(submission)
       .filter(([key]) => !key.startsWith('_'))
+      .slice(0, MAX_FIELDS)
+      .map(([key, val]) => [clean(key, MAX_KEY), clean(val, MAX_VALUE)])
+
+    const fieldRows = fields
       .map(([key, val]) =>
         `<tr>
-          <td style="padding:10px 12px;border-bottom:1px solid #eee;font-weight:600;color:#111;width:40%;white-space:nowrap">${key}</td>
-          <td style="padding:10px 12px;border-bottom:1px solid #eee;color:#444">${val || 'Not provided'}</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #eee;font-weight:600;color:#111;width:40%;white-space:nowrap">${escapeHtml(key)}</td>
+          <td style="padding:10px 12px;border-bottom:1px solid #eee;color:#444;white-space:pre-wrap">${escapeHtml(val) || 'Not provided'}</td>
         </tr>`
       ).join('')
 
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port: 587,
-      secure: false,
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    })
+    const businessName = oneLine(submission['Business Name'] || submission.business_name) || 'New Lead'
+    const rawEmail = clean(submission['Email'] || submission.email, 254)
+    const email = isEmail(rawEmail) ? rawEmail : ''
 
-    const businessName = submission['Business Name'] || submission.business_name || 'New Lead'
-    const email = submission['Email'] || submission.email || ''
-    const phone = submission['Phone'] || submission.phone || 'Not provided'
-
-    await transporter.sendMail({
+    await createTransport().sendMail({
       from: `"DJS Intake Form" <${process.env.SMTP_USER}>`,
       to: 'danny@djs90.com',
+      ...(email && { replyTo: email }),
       subject: `📋 New Intake Submission — ${businessName}`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:680px;margin:0 auto;border:1px solid #e0e8f0;border-radius:8px;overflow:hidden">
@@ -59,7 +74,7 @@ export async function POST(req) {
               </table>
             </div>
             <div style="text-align:center;margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-              ${email ? `<a href="mailto:${email}" style="display:inline-block;background:#0467b1;color:white;padding:12px 24px;border-radius:4px;text-decoration:none;font-weight:700;font-size:14px">Reply to ${businessName}</a>` : ''}
+              ${email ? `<a href="mailto:${encodeURIComponent(email).replace('%40', '@')}" style="display:inline-block;background:#0467b1;color:white;padding:12px 24px;border-radius:4px;text-decoration:none;font-weight:700;font-size:14px">Reply to ${escapeHtml(businessName)}</a>` : ''}
               <a href="https://meetings-na2.hubspot.com/sweis" style="display:inline-block;background:#f7e400;color:#c20000;padding:12px 24px;border-radius:4px;text-decoration:none;font-weight:700;font-size:14px">Book Strategy Call</a>
             </div>
           </div>
@@ -70,7 +85,7 @@ export async function POST(req) {
     return NextResponse.json({ received: true })
   } catch (err) {
     console.error('Intake webhook error:', err)
-    return NextResponse.json({ error: err.message }, { status: 500 })
+    return NextResponse.json({ error: 'Could not send' }, { status: 500 })
   }
 }
 
