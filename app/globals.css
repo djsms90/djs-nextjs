@@ -577,6 +577,31 @@ footer p { font-size:12px; color:var(--text-light); }
 .article-body .stat-card .num { font-family:var(--font-bebas), 'Bebas Neue',sans-serif; font-size:42px; color:var(--blue); line-height:1; margin-bottom:6px; }
 .article-body .stat-card .label { font-size:13px; color:var(--text-mid); line-height:1.4; }
 .article-body .callout > strong { display:block; margin-bottom:8px; }
+
+/* YouTube video in a post: thumbnail + play button until clicked (components/YouTubeEmbed.js) */
+.yt-embed { margin:32px 0; }
+.yt-frame { position:relative; aspect-ratio:16 / 9; background:var(--text); border-radius:6px; overflow:hidden; }
+.yt-frame iframe, .yt-poster { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.yt-poster { display:block; padding:0; background:none; cursor:pointer; }
+.yt-poster img { width:100%; height:100%; object-fit:cover; display:block; transition:filter 0.3s ease; }
+.yt-poster:hover img { filter:brightness(0.85); }
+.yt-play { position:absolute; top:50%; left:50%; width:72px; height:auto; transform:translate(-50%,-50%); transition:transform 0.2s ease; }
+.yt-play-bg { fill:var(--red); fill-opacity:0.92; transition:fill-opacity 0.2s ease; }
+.yt-play-arrow { fill:var(--white); }
+.yt-poster:hover .yt-play, .yt-poster:focus-visible .yt-play { transform:translate(-50%,-50%) scale(1.08); }
+.yt-poster:hover .yt-play-bg, .yt-poster:focus-visible .yt-play-bg { fill-opacity:1; }
+.yt-poster:focus-visible { outline:3px solid var(--gold); outline-offset:-3px; }
+.yt-embed figcaption { margin-top:10px; font-size:13px; }
+.yt-embed figcaption a { color:var(--blue); font-weight:700; text-decoration:none; }
+.yt-embed figcaption a:hover { color:var(--red); text-decoration:underline; }
+
+/* Always-visible FAQ at the end of a post (components/BlogFaq.js) */
+.article-faq { margin-top:48px; }
+.article-faq-item { border-bottom:1px solid var(--border); padding:20px 0; }
+.article-faq-item:first-of-type { border-top:1px solid var(--border); }
+.article-body .article-faq h3 { margin:0 0 8px; line-height:1.4; }
+.article-body .article-faq p { margin:0; }
+@media (prefers-reduced-motion: reduce) { .yt-poster img, .yt-play, .yt-play-bg { transition:none; } }
 .article-body .callout p strong { color:inherit; font-size:inherit; letter-spacing:normal; text-transform:none; display:inline; }
 .article-body .strategy-card { border:1px solid var(--border); border-radius:6px; padding:24px; margin:20px 0; }
 .article-body .strategy-card .num { font-family:var(--font-bebas), 'Bebas Neue',sans-serif; font-size:48px; color:var(--gold); background:var(--blue); width:56px; height:56px; display:flex; align-items:center; justify-content:center; border-radius:4px; margin-bottom:12px; line-height:1; }
