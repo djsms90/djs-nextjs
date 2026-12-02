@@ -1,6 +1,5 @@
-'use client'
 import SiteFooter from './SiteFooter'
-import { useEffect } from 'react'
+import ScrollTopButton from './ScrollTopButton'
 import Link from 'next/link'
 import SiteNav from './SiteNav'
 import blogPosts, { clusters } from '../data/blog-posts'
@@ -14,14 +13,6 @@ export default function BlogLayout({ children, title, tag, date, updated, readTi
         .sort((a, b) => (b.slug === cluster?.pillar) - (a.slug === cluster?.pillar))
         .slice(0, 3)
     : []
-
-  useEffect(() => {
-    // Scroll to top button
-    const btn = document.getElementById('scrollTopBlog')
-    const handleScroll = () => btn?.classList.toggle('visible', window.scrollY > 400)
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
 
   return (
     <>
@@ -72,7 +63,7 @@ export default function BlogLayout({ children, title, tag, date, updated, readTi
       <SiteFooter />
 
       {/* SCROLL TOP */}
-      <a href="#" className="scroll-top" id="scrollTopBlog" aria-label="Back to top">↑</a>
+      <ScrollTopButton />
     </>
   )
 }
