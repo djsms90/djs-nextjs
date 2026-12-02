@@ -19,7 +19,7 @@ const nextConfig = {
       { source: '/pillar3-outreach.html', destination: '/#services', permanent: true },
       { source: '/pillar4-sales.html', destination: '/#services', permanent: true },
       { source: '/pillar5-tracking.html', destination: '/#services', permanent: true },
-      { source: '/playbook-access.html', destination: '/playbook', permanent: true },
+      { source: '/playbook-access.html', destination: '/playbook/access', permanent: true },
     ]
   },
 };

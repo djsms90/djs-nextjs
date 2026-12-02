@@ -1,0 +1,49 @@
+TASK: DJS Website Health Monitor
+
+Run a full health check on djsmarketingservices.com. Use web_fetch to check every URL below loads successfully (no 404s, no errors).
+
+MAIN PAGES:
+- https://djsmarketingservices.com
+- https://djsmarketingservices.com/blog
+- https://djsmarketingservices.com/playbook
+- https://djsmarketingservices.com/playbook/access
+- https://djsmarketingservices.com/about
+- https://djsmarketingservices.com/industries
+- https://djsmarketingservices.com/industries/real-estate
+- https://djsmarketingservices.com/industries/legal
+- https://djsmarketingservices.com/industries/mortgage
+- https://djsmarketingservices.com/services/seo
+- https://djsmarketingservices.com/services/web-design
+- https://djsmarketingservices.com/privacy-policy
+- https://djsmarketingservices.com/terms
+
+BLOG POSTS:
+- https://djsmarketingservices.com/blog/meta-ai-ads
+- https://djsmarketingservices.com/blog/pmax
+- https://djsmarketingservices.com/blog/geo-vs-seo
+- https://djsmarketingservices.com/blog/ai-overviews
+- https://djsmarketingservices.com/blog/linkedin-dms
+- https://djsmarketingservices.com/blog/aeo
+- https://djsmarketingservices.com/blog/local-seo
+- https://djsmarketingservices.com/blog/youtube
+- https://djsmarketingservices.com/blog/boost365
+- https://djsmarketingservices.com/blog/zero-click-search
+
+CRITICAL EXTERNAL LINKS:
+- https://q55uc.share-na2.hsforms.com/2ijaRSaieQMaSfVEKZ7_78A (HubSpot playbook download form)
+- https://meetings-na2.hubspot.com/sweis (strategy call booking link)
+
+OLD URL REDIRECTS (should redirect, not 404):
+- https://djsmarketingservices.com/index.html
+- https://djsmarketingservices.com/blog.html
+- https://djsmarketingservices.com/playbook-access.html
+
+INFRASTRUCTURE:
+- https://djsmarketingservices.com/sitemap.xml
+- https://djsmarketingservices.com/robots.txt
+
+Also check the sitemap.xml for any URLs not in the list above, and test those too.
+
+REPORTING:
+- If everything passes: short "All clear" summary with page count.
+- If ANY issues found: list each broken URL, what went wrong, and suggest a fix. Flag it as urgent.
