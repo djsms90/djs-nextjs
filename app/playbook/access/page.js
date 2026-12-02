@@ -579,7 +579,7 @@ export default function PlaybookAccessPage() {
 
         /* ===== MOBILE ===== */
         @media (max-width: 768px) {
-          .pba-hero { padding: 120px 20px 40px; }
+          .pba-hero { padding: calc(var(--nav-h) + 32px) 20px 40px; }
           .pba-hero h1 { font-size: 36px; }
           .pba-tabbar { padding: 0 8px; }
           .pba-tab { padding: 14px 12px; font-size: 11px; }

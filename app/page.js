@@ -103,9 +103,18 @@ export default function Home() {
     // ── Hello bar ──
     const helloBar = document.getElementById('helloBar')
     const hbClose = document.getElementById('hbClose')
-    setTimeout(() => helloBar?.classList.add('visible'), 3000)
+    // While the bar is showing, the fixed nav moves down to sit just under it
+    // (via --hello-h) instead of being covered by it.
+    const root = document.documentElement
+    const syncHelloOffset = () => {
+      const open = helloBar?.classList.contains('visible')
+      root.style.setProperty('--hello-h', open ? `${helloBar.offsetHeight}px` : '0px')
+    }
+    const helloTimer = setTimeout(() => { helloBar?.classList.add('visible'); syncHelloOffset() }, 3000)
+    window.addEventListener('resize', syncHelloOffset, { passive: true })
     hbClose?.addEventListener('click', () => {
       helloBar?.classList.remove('visible')
+      syncHelloOffset()
       sessionStorage.setItem('hbClosed', '1')
     })
 
@@ -127,6 +136,10 @@ export default function Home() {
     return () => {
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('scroll', scrollQuizCheck)
+      clearTimeout(helloTimer)
+      window.removeEventListener('resize', syncHelloOffset)
+      // Other pages have no hello bar, so the nav must return to the top.
+      root.style.removeProperty('--hello-h')
     }
   }, [])
 
