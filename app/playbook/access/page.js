@@ -4,6 +4,14 @@ import { useState, useCallback } from 'react'
 import SiteNav from '../../../components/SiteNav'
 import SiteFooter from '../../../components/SiteFooter'
 
+function ExtLink({ href, children }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="pba-link">
+      {children}
+    </a>
+  )
+}
+
 const pillars = [
   {
     num: '01',
@@ -12,7 +20,7 @@ const pillars = [
     steps: [
       {
         title: 'Positioning Audit',
-        desc: 'Audit how your brand currently appears across every platform. Most professionals are surprised by how much inconsistency exists — different bios, varying visuals, mismatched messaging.',
+        desc: <>Audit how your brand currently appears across every platform. Start by searching your name on <ExtLink href="https://www.google.com">Google</ExtLink>, then check your <ExtLink href="https://business.google.com">Google Business Profile</ExtLink> and <ExtLink href="https://www.linkedin.com">LinkedIn</ExtLink>. Most professionals are surprised by how much inconsistency exists — different bios, varying visuals, mismatched messaging.</>,
         note: null,
       },
       {
@@ -22,12 +30,17 @@ const pillars = [
       },
       {
         title: 'Visual and Messaging Standardization',
-        desc: 'Lock in your colors, fonts, tone of voice, and core messaging across every platform. Consistency builds recognition. Recognition builds trust. Trust builds revenue.',
+        desc: <>Lock in your colors, fonts, tone of voice, and core messaging across every platform. Use a tool like <ExtLink href="https://coolors.co">Coolors</ExtLink> to define your palette and <ExtLink href="https://www.canva.com">Canva Brand Kit</ExtLink> to keep everything consistent. Consistency builds recognition. Recognition builds trust. Trust builds revenue.</>,
         note: 'We build templates your team can execute without coming back to you for approval on every post. That is leverage.',
       },
       {
         title: 'Authority Content System',
         desc: 'Publish content that demonstrates expertise, not just activity. Case studies, educational posts, data-driven insights, and thought leadership that positions you as the go-to professional in your space.',
+        note: null,
+      },
+      {
+        title: 'AI Visibility Check',
+        desc: <>Your brand is not just what Google shows — it is what AI tells people. Search your name and business in <ExtLink href="https://chatgpt.com">ChatGPT</ExtLink>, <ExtLink href="https://www.perplexity.ai">Perplexity</ExtLink>, and <ExtLink href="https://gemini.google.com">Google Gemini</ExtLink>. If you do not show up, AI search engines have no data to reference about you. Consistent, structured content across your website and profiles is how you get cited.</>,
         note: null,
       },
       {
@@ -37,50 +50,60 @@ const pillars = [
       },
     ],
     wins: [
-      'Google yourself. Are the top results consistent with how you want to be perceived?',
+      <>Google yourself right now. Are the top results consistent with how you want to be perceived? Check your <ExtLink href="https://business.google.com">Google Business Profile</ExtLink> too.</>,
       'Check your bio on every platform. Do they all say the same core message?',
       'Look at your last 10 posts. Does someone new immediately know what you do and who you serve?',
-      'Search your name in ChatGPT or Perplexity. Do you show up?',
+      <>Search your name in <ExtLink href="https://chatgpt.com">ChatGPT</ExtLink> and <ExtLink href="https://www.perplexity.ai">Perplexity</ExtLink>. Do you show up? If not, your AI visibility needs work.</>,
       'Pick one story or lesson and publish it consistently this week across every platform.',
     ],
   },
   {
-    num: '02',
-    title: 'Optimization',
-    intro: 'Traffic without conversion is wasted money. Optimization means your website, your SEO, and your user experience are all engineered to turn visitors into leads and leads into clients.',
+    num: ‘02’,
+    title: ‘Optimization’,
+    intro: ‘Traffic without conversion is wasted money. Optimization means your website, your SEO, your AI search visibility, and your user experience are all engineered to turn visitors into leads and leads into clients.’,
     steps: [
       {
-        title: 'Website Performance Audit',
-        desc: 'Before scaling traffic, fix the foundation. Page speed, mobile responsiveness, navigation clarity, broken links — all of it signals unreliability to search engines and prospects.',
+        title: ‘Website Performance Audit’,
+        desc: <>Before scaling traffic, fix the foundation. Run your site through <ExtLink href="https://pagespeed.web.dev">Google PageSpeed Insights</ExtLink> to check speed, and test mobile experience with <ExtLink href="https://developer.chrome.com/docs/lighthouse/overview">Google Lighthouse</ExtLink>. Page speed, mobile responsiveness, navigation clarity, broken links — all of it signals unreliability to search engines and prospects.</>,
         note: null,
       },
       {
-        title: 'SEO Built to Convert',
-        desc: 'We build SEO around buyer intent — the exact searches people make when they are ready to hire someone. Not vanity keywords. Not traffic for traffic’s sake.',
+        title: ‘SEO Built to Convert’,
+        desc: <>We build SEO around buyer intent — the exact searches people make when they are ready to hire someone. Use <ExtLink href="https://search.google.com/search-console">Google Search Console</ExtLink> to see what queries bring traffic, and tools like <ExtLink href="https://ahrefs.com/free-seo-tools">Ahrefs Free Tools</ExtLink> or <ExtLink href="https://www.semrush.com">SEMrush</ExtLink> to research keywords with buying intent. Not vanity keywords. Not traffic for traffic’s sake.</>,
         note: null,
       },
       {
-        title: 'Conversion Path Optimization',
-        desc: 'Every page should have one clear next step. Audit your site for dead ends, confusing navigation, and pages that inform but never convert.',
-        note: 'We design the path, not just the page. Every element has one job: move the visitor forward or get out of the way.',
+        title: ‘AEO — Answer Engine Optimization’,
+        desc: <>AI search engines like <ExtLink href="https://chatgpt.com">ChatGPT</ExtLink>, <ExtLink href="https://www.perplexity.ai">Perplexity</ExtLink>, and <ExtLink href="https://gemini.google.com">Google Gemini</ExtLink> pull answers from structured, authoritative content. AEO is about making sure YOUR business gets cited when someone asks an AI "who is the best [your service] in [your city]?" This means FAQ sections with clear answers, structured data markup, and content that directly answers the questions your ideal clients ask.</>,
+        note: ‘Traditional SEO gets you found on Google. AEO gets you cited by AI. The businesses that do both dominate their market. We build content strategies that cover both channels.’,
       },
       {
-        title: 'Behavior Tracking and UX Analysis',
-        desc: 'Heatmaps, session recordings, scroll tracking, and funnel drop-off analysis. We track exactly how visitors move through your site and make decisions based on data, not assumptions.',
+        title: ‘GEO — Generative Engine Optimization’,
+        desc: <>GEO takes AEO further. While AEO focuses on getting cited, GEO is about shaping HOW AI presents your business. This means publishing authoritative, well-structured content with statistics, credentials, and clear expertise signals. When <ExtLink href="https://www.google.com/search?q=google+ai+overviews">Google AI Overviews</ExtLink> summarize results, your content should be what they reference. Focus on E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) — the same signals Google and AI models use to decide who to cite.</>,
+        note: ‘AI is not replacing search — it is adding a layer on top. The professionals who invest in GEO now will have a compounding advantage as AI search adoption accelerates. We help clients structure their content for both traditional and AI-powered discovery.’,
+      },
+      {
+        title: ‘Conversion Path Optimization’,
+        desc: ‘Every page should have one clear next step. Audit your site for dead ends, confusing navigation, and pages that inform but never convert.’,
+        note: ‘We design the path, not just the page. Every element has one job: move the visitor forward or get out of the way.’,
+      },
+      {
+        title: ‘Behavior Tracking and UX Analysis’,
+        desc: <>Heatmaps, session recordings, scroll tracking, and funnel drop-off analysis. Tools like <ExtLink href="https://clarity.microsoft.com">Microsoft Clarity</ExtLink> (free) and <ExtLink href="https://www.hotjar.com">Hotjar</ExtLink> show you exactly how visitors move through your site. Make decisions based on data, not assumptions.</>,
         note: null,
       },
       {
-        title: 'Continuous Testing and Compounding Results',
-        desc: 'Optimization is not a one-time project. Weekly performance reviews, A/B testing, and iterative improvements based on real data — that is how small gains compound into serious revenue.',
-        note: 'Every week, the system gets sharper. Not a one-time setup — a machine that keeps improving until revenue climbs.',
+        title: ‘Continuous Testing and Compounding Results’,
+        desc: ‘Optimization is not a one-time project. Weekly performance reviews, A/B testing, and iterative improvements based on real data — that is how small gains compound into serious revenue.’,
+        note: ‘Every week, the system gets sharper. Not a one-time setup — a machine that keeps improving until revenue climbs.’,
       },
     ],
     wins: [
-      'Run your site through Google PageSpeed Insights. Fix anything in the red.',
-      'Pull up your site on your phone. If anything looks off, your visitors see the same thing.',
-      'Add one clear CTA above the fold on your homepage.',
-      'Cut your contact form to 3 fields max. Every extra field costs you leads.',
-      'Add at least 3 real client reviews where visitors can see them without scrolling.',
+      <>Run your site through <ExtLink href="https://pagespeed.web.dev">Google PageSpeed Insights</ExtLink>. Fix anything in the red.</>,
+      <>Pull up your site on your phone, or use <ExtLink href="https://developer.chrome.com/docs/lighthouse/overview">Google Lighthouse</ExtLink>. If anything looks off, your visitors see the same thing.</>,
+      <>Search your business type + city in <ExtLink href="https://chatgpt.com">ChatGPT</ExtLink> and <ExtLink href="https://www.perplexity.ai">Perplexity</ExtLink>. If you are not mentioned, you need AEO.</>,
+      ‘Add one clear CTA above the fold on your homepage. Cut your contact form to 3 fields max.’,
+      <>Install <ExtLink href="https://clarity.microsoft.com">Microsoft Clarity</ExtLink> (free) on your site today. Within a week you will see exactly where visitors drop off.</>,
     ],
   },
   {
@@ -100,7 +123,7 @@ const pillars = [
       },
       {
         title: 'Precision-Targeted Paid Campaigns',
-        desc: 'When the audience is warm and the targeting is precise, paid campaigns perform. We run campaigns across Meta, Google, LinkedIn, and TikTok — always with clear objectives, defined audiences, and performance tracking from day one.',
+        desc: <>When the audience is warm and the targeting is precise, paid campaigns perform. We run campaigns across <ExtLink href="https://business.facebook.com/adsmanager">Meta Ads</ExtLink>, <ExtLink href="https://ads.google.com">Google Ads</ExtLink>, <ExtLink href="https://www.linkedin.com/campaignmanager">LinkedIn Campaign Manager</ExtLink>, and <ExtLink href="https://ads.tiktok.com">TikTok Ads</ExtLink> — always with clear objectives, defined audiences, and performance tracking from day one.</>,
         note: 'We do not measure success by impressions or clicks. We measure by qualified leads and cost-per-acquisition.',
       },
       {
@@ -118,7 +141,7 @@ const pillars = [
       'Message 10 past clients this week asking for a referral or testimonial.',
       'Identify one strategic partner in an adjacent niche and reach out this week.',
       'Post one piece of genuinely useful educational content on your best platform.',
-      'Launch a simple retargeting campaign on Meta targeting website visitors from the last 30 days.',
+      <>Launch a simple retargeting campaign on <ExtLink href="https://business.facebook.com/adsmanager">Meta Ads Manager</ExtLink> targeting website visitors from the last 30 days.</>,
       'Create a simple lead magnet — a checklist, guide, or template — and offer it for an email.',
     ],
   },
@@ -154,9 +177,9 @@ const pillars = [
       },
     ],
     wins: [
-      'Set up a 3-email welcome sequence for any new subscriber or lead — even a simple one beats silence.',
+      <>Set up a 3-email welcome sequence using <ExtLink href="https://www.hubspot.com/products/marketing/email">HubSpot Email</ExtLink> or <ExtLink href="https://mailchimp.com">Mailchimp</ExtLink> — even a simple one beats silence.</>,
       'Audit your landing page. Does it have one clear CTA or multiple? Remove everything that is not that one action.',
-      'Set up calendar booking automation. Stop scheduling manually.',
+      <>Set up <ExtLink href="https://www.hubspot.com/products/sales/schedule-meeting">calendar booking automation</ExtLink>. Stop scheduling manually.</>,
       'Create one piece of gated content valuable enough to exchange for an email address.',
       'Identify the step where the most leads fall out of your process. That is the first funnel problem to fix.',
     ],
@@ -168,12 +191,12 @@ const pillars = [
     steps: [
       {
         title: 'Baseline Measurement',
-        desc: 'Before optimizing anything, establish baselines. Where is traffic coming from? What is the current conversion rate? Which content is performing? Without baselines, you have no way to know if improvements are real.',
+        desc: <>Before optimizing anything, establish baselines. Open <ExtLink href="https://analytics.google.com">Google Analytics</ExtLink> and <ExtLink href="https://search.google.com/search-console">Google Search Console</ExtLink>. Where is traffic coming from? What is the current conversion rate? Which content is performing? Without baselines, you have no way to know if improvements are real.</>,
         note: 'We start every engagement with a baseline audit so every optimization has a measurable starting point. No guessing what is working — we document it.',
       },
       {
         title: 'Platform Performance Analysis',
-        desc: 'Sometimes the data reveals surprising truths. A platform you are investing in heavily is generating almost no leads. A platform you barely use is responsible for the majority of your inbound traffic. Tracking surfaces these patterns.',
+        desc: <>Sometimes the data reveals surprising truths. A platform you are investing in heavily is generating almost no leads. A platform you barely use is responsible for the majority of your inbound traffic. Use <ExtLink href="https://analytics.google.com">Google Analytics</ExtLink> channel reports and your ad platform dashboards to surface these patterns.</>,
         note: 'Data narrows your focus. Instead of trying to be everywhere, tracking tells you where to double down and where to stop spending.',
       },
       {
@@ -193,10 +216,10 @@ const pillars = [
       },
     ],
     wins: [
-      'Check Google Analytics right now. What is your top traffic source? Is it what you expected?',
+      <>Open <ExtLink href="https://analytics.google.com">Google Analytics</ExtLink> right now. What is your top traffic source? Is it what you expected?</>,
       'Find your best-performing social post in the last 90 days. What made it work? Do more of that.',
       'Calculate your current cost per lead. If you do not know it, that is the first problem to fix.',
-      'Set up UTM parameters on your next campaign so you know exactly where leads come from.',
+      <>Set up UTM parameters using <ExtLink href="https://ga-dev-tools.google/ga4/campaign-url-builder/">Google's Campaign URL Builder</ExtLink> on your next campaign so you know exactly where leads come from.</>,
       'Pick one metric to review weekly for the next month. Consistency in measurement changes how you make decisions.',
     ],
   },
@@ -478,6 +501,17 @@ export default function PlaybookAccessPage() {
         }
         .pba-step h3 { font-size: 17px; font-weight: 800; color: var(--text); margin: 0; }
         .pba-step > p { font-size: 14px; color: var(--text-mid); line-height: 1.7; margin: 0; }
+
+        /* Inline Links */
+        .pba-link {
+          color: var(--blue); font-weight: 700; text-decoration: underline;
+          text-decoration-thickness: 1px; text-underline-offset: 2px;
+          transition: color 0.2s, text-decoration-color 0.2s;
+        }
+        .pba-link:hover { color: #035a9e; text-decoration-thickness: 2px; }
+        .pba-note .pba-link { color: var(--gold); }
+        .pba-note .pba-link:hover { color: #ffe800; }
+        .pba-wins .pba-link { font-weight: 700; }
 
         /* DJSMS Note */
         .pba-note {
