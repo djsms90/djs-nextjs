@@ -1,5 +1,7 @@
 // DJS Marketing Services — Blog Posts Registry
 // Add new posts at the TOP of this array to keep most recent first.
+// date: first published. modified: last real content update (optional). Both feed
+// the sitemap (app/sitemap.js), so a new post here is listed for Google automatically.
 // The homepage automatically shows the first 3.
 
 // cluster groups posts on the same topic. Posts in a cluster link to each other
@@ -23,6 +25,7 @@ const blogPosts = [
     desc: 'Nearly 7 in 10 U.S. Google searches now end without a click. Here is how to make zero-click search work for your business instead of against it.',
     href: '/blog/zero-click-search',
     slug: 'zero-click-search',
+    modified: '2026-10-28',
     cluster: 'ai-search',
   },
   {
@@ -41,6 +44,7 @@ const blogPosts = [
     desc: 'SEO gets you ranked. GEO gets you cited by AI. Learn what Generative Engine Optimization is and how to start winning in AI search before your competitors figure it out.',
     href: '/blog/geo-vs-seo',
     slug: 'geo-vs-seo',
+    modified: '2026-10-28',
     cluster: 'ai-search',
   },
   {
@@ -50,6 +54,7 @@ const blogPosts = [
     desc: 'AI Overviews are answering questions before users click anything. Here is the strategy to get your brand cited inside those answers instead of buried below them.',
     href: '/blog/ai-overviews',
     slug: 'ai-overviews',
+    modified: '2026-10-28',
     cluster: 'ai-search',
   },
   {
@@ -59,6 +64,7 @@ const blogPosts = [
     desc: 'How we are getting clients appearing in AI-generated search answers before competitors know AEO exists. The shift from search engines to answer engines is already here.',
     href: '/blog/aeo',
     slug: 'aeo',
+    modified: '2026-10-28',
     cluster: 'ai-search',
   },
 ]
