@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# DJS Marketing Services website
 
-## Getting Started
+The site at https://djsmarketingservices.com. Next.js (App Router), deployed on Vercel (team "DJSMS 90", project `djs-nextjs`).
 
-First, run the development server:
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev          # http://localhost:3000
+npm run build        # production build (also checks package-lock.json)
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run check:seo` checks titles, canonicals, JSON-LD and the sitemap against a running production build (`npm run build && npm start`; set `SEO_CHECK_BASE_URL` to check another host).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Every push to a branch gets a Vercel preview. Merging into `main` deploys the live site. Work on a branch, check the preview, then merge.
 
-## Learn More
+## Add a blog post
 
-To learn more about Next.js, take a look at the following resources:
+1. Copy `app/blog/_video-post-template/` to `app/blog/<slug>/`. It is set up for a post made from a YouTube video (player, video markup for Google, FAQ). For a post without a video, delete the video parts.
+2. Fill in the details at the top and write the article.
+3. Add the post at the **top** of `data/blog-posts.js` (same slug, title and date, plus `modified` when you update it later).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+That last step also puts the post on `/blog`, in the homepage's latest posts, in related reading, in `/sitemap.xml` and in `/llms.txt`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where things are
 
-## Deploy on Vercel
+| What | Where |
+|---|---|
+| Pages | `app/` (one folder per URL) |
+| Shared nav, footer, blog layout | `components/` |
+| SEO metadata and JSON-LD helpers | `lib/seo.js` |
+| Blog post list | `data/blog-posts.js` |
+| Sitemap and llms.txt | `app/sitemap.js`, `app/llms.txt/route.js` |
+| Styles | `app/globals.css` (nav height and brand colors are variables in `:root`) |
+| Quiz lead email | `app/api/quiz/route.js` (sends to marketing@djs90.com) |
+| Instagram feed | `app/api/instagram/` (token refreshed daily by the cron in `vercel.json`) |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The intake forms are not in this repo: they live on website.djsmarketingservices.com and marketing.djsmarketingservices.com and submit to Formspree.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment variables (set in Vercel)
+
+| Name | Used for |
+|---|---|
+| `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` | Sending the quiz lead email |
+| `INSTAGRAM_ACCESS_TOKEN` | The Instagram feed |
+| `CRON_SECRET`, `VERCEL_API_TOKEN`, `VERCEL_TEAM_ID`, `GLOBAL_CONFIG` | The daily Instagram token refresh |
