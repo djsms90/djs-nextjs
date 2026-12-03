@@ -69,12 +69,12 @@ const pillars = [
       },
       {
         title: 'SEO Built to Convert',
-        desc: <>We build SEO around buyer intent, the exact searches people make when they are ready to hire someone. Use <ExtLink href="https://search.google.com/search-console">Google Search Console</ExtLink> to see what queries bring traffic, and tools like <ExtLink href="https://ahrefs.com/free-seo-tools">Ahrefs Free Tools</ExtLink> or <ExtLink href="https://www.semrush.com">SEMrush</ExtLink> to research keywords with buying intent. Not vanity keywords. Not traffic for traffic's sake.</>,
+        desc: <>We build SEO around buyer intent, the exact searches people make when they are ready to hire someone. Use <ExtLink href="https://search.google.com/search-console">Google Search Console</ExtLink> to see what queries bring traffic, and tools like <ExtLink href="https://ahrefs.com/free-seo-tools">Ahrefs Free Tools</ExtLink> or <ExtLink href="https://www.semrush.com">SEMrush</ExtLink> to research keywords with buying intent. Not vanity keywords. Not traffic for traffic&apos;s sake.</>,
         note: null,
       },
       {
         title: 'AEO: Answer Engine Optimization',
-        desc: <>AI search engines like <ExtLink href="https://chatgpt.com">ChatGPT</ExtLink>, <ExtLink href="https://www.perplexity.ai">Perplexity</ExtLink>, and <ExtLink href="https://gemini.google.com">Google Gemini</ExtLink> pull answers from structured, authoritative content. AEO is about making sure YOUR business gets cited when someone asks an AI "who is the best [your service] in [your city]?" This means FAQ sections with clear answers, structured data markup, and content that directly answers the questions your ideal clients ask.</>,
+        desc: <>AI search engines like <ExtLink href="https://chatgpt.com">ChatGPT</ExtLink>, <ExtLink href="https://www.perplexity.ai">Perplexity</ExtLink>, and <ExtLink href="https://gemini.google.com">Google Gemini</ExtLink> pull answers from structured, authoritative content. AEO is about making sure YOUR business gets cited when someone asks an AI &quot;who is the best [your service] in [your city]?&quot; This means FAQ sections with clear answers, structured data markup, and content that directly answers the questions your ideal clients ask.</>,
         note: 'Traditional SEO gets you found on Google. AEO gets you cited by AI. The businesses that do both dominate their market. We build content strategies that cover both channels.',
       },
       {
@@ -219,7 +219,7 @@ const pillars = [
       <>Open <ExtLink href="https://analytics.google.com">Google Analytics</ExtLink> right now. What is your top traffic source? Is it what you expected?</>,
       'Find your best-performing social post in the last 90 days. What made it work? Do more of that.',
       'Calculate your current cost per lead. If you do not know it, that is the first problem to fix.',
-      <>Set up UTM parameters using <ExtLink href="https://ga-dev-tools.google/ga4/campaign-url-builder/">Google's Campaign URL Builder</ExtLink> on your next campaign so you know exactly where leads come from.</>,
+      <>Set up UTM parameters using <ExtLink href="https://ga-dev-tools.google/ga4/campaign-url-builder/">Google&apos;s Campaign URL Builder</ExtLink> on your next campaign so you know exactly where leads come from.</>,
       'Pick one metric to review weekly for the next month. Consistency in measurement changes how you make decisions.',
     ],
   },
@@ -313,7 +313,8 @@ export default function PlaybookAccessPage() {
 
   const handleNavigate = useCallback((index) => {
     setActiveTab(index)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' })
   }, [])
 
   return (
@@ -427,6 +428,10 @@ export default function PlaybookAccessPage() {
           100% { transform: translateY(-20px); opacity: 0; }
         }
         .pba-hero-inner { position: relative; z-index: 1; }
+        @media (prefers-reduced-motion: reduce) {
+          .pba-hero { animation: none; }
+          .pba-hero-particles span { animation: none; display: none; }
+        }
         .pba-eyebrow {
           font-size: 11px; font-weight: 900; letter-spacing: 3px;
           text-transform: uppercase; color: #c20000; margin-bottom: 12px;

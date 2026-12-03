@@ -194,7 +194,7 @@ export default function PlaybookPage() {
         {/* WHAT'S INSIDE */}
         <section className="playbook-section">
           <div className="playbook-content">
-            <h2 className="pb-h2">What's Inside the Playbook</h2>
+            <h2 className="pb-h2">What&apos;s Inside the Playbook</h2>
             <p className="pb-intro">
               The BOOST365© Marketing Playbook breaks down the five pillars of a complete marketing system. Each pillar builds on the last. Together, they create a compounding engine that grows your visibility, your leads, and your revenue over time.
             </p>

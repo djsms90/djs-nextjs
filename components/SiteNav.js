@@ -59,7 +59,7 @@ export default function SiteNav() {
         </button>
         <ul className="nav-links" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {NAV_LINKS.map((l) => (
-            <li key={l.href}><a href={l.href}>{l.label}</a></li>
+            <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
           ))}
           <li><a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="nav-cta">Book Free Strategy Call</a></li>
         </ul>
@@ -68,7 +68,7 @@ export default function SiteNav() {
       <div className={`mobile-menu${open ? ' open' : ''}`} id="mobileMenu">
         <button className="close-btn" aria-label="Close menu" onClick={close}>✕</button>
         {NAV_LINKS.map((l) => (
-          <a key={l.href} href={l.href} onClick={close}>{l.label}</a>
+          <Link key={l.href} href={l.href} onClick={close}>{l.label}</Link>
         ))}
         <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={close}>Book Free Strategy Call</a>
       </div>

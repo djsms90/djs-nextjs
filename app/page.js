@@ -301,7 +301,7 @@ export default function Home() {
                 return (
                   <a
                     key={i}
-                    className="logo-pill"
+                    className={copy ? 'logo-pill logo-pill-copy' : 'logo-pill'}
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
