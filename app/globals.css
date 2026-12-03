@@ -947,3 +947,40 @@ footer p { font-size:12px; color:var(--text-light); }
 /* Mobile tap targets: at least 44x44px (QA checklist) */
 .hb-close { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .blog-back { min-height: 44px; }
+
+/* REDUCED MOTION
+   Visitors who ask their device for less motion get a calm version of the site, not a
+   broken one: decorative loops stop, entrances become a short fade with no movement,
+   and things that slide in simply appear. */
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+
+  /* Logo strip: one still, centered row of each logo (the loop's duplicate set is hidden) */
+  .logos-ticker { animation:none; width:auto; flex-wrap:wrap; justify-content:center; gap:24px 48px; }
+  .logo-pill-copy { display:none; }
+  .logo-pill img, .logo-pill:hover img { transition:none; transform:none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  /* Two logos per row on phones, so the still wall stays short */
+  .logos-ticker { gap:16px !important; }
+  .logo-pill { padding:0; width:calc(50% - 8px); }
+  .logo-pill img { width:100% !important; max-width:150px !important; height:60px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+
+  /* Hero entrances: fade in place */
+  .hero-left .eyebrow, .hero-epiphany, .hero-left h1, .hero-left .hero-hook,
+  .hero-left p, .hero-btns, .hero-card { animation-name:fadeIn; animation-duration:0.4s; }
+
+  /* Ambient decoration: hold still */
+  .hero-bg, .results, .cta-section, .ai-badge, .about-quote { animation:none; }
+  .hero-lines svg { animation:none; }
+  .particle { animation:none; display:none; }
+
+  /* Things that slide in: appear (the quiz fades) */
+  .quiz-box { animation-name:fadeIn; }
+  .hello-bar, nav, .hero, .scroll-top { transition:none; }
+  .scroll-top:hover { transform:none; }
+}
+
