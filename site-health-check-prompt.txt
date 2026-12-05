@@ -13,20 +13,15 @@ MAIN PAGES:
 - https://djsmarketingservices.com/industries/legal
 - https://djsmarketingservices.com/industries/mortgage
 - https://djsmarketingservices.com/services/seo
-- https://djsmarketingservices.com/services/web-design
+- https://djsmarketingservices.com/services/website-design
 - https://djsmarketingservices.com/privacy-policy
 - https://djsmarketingservices.com/terms
 
 BLOG POSTS:
 - https://djsmarketingservices.com/blog/meta-ai-ads
-- https://djsmarketingservices.com/blog/pmax
 - https://djsmarketingservices.com/blog/geo-vs-seo
 - https://djsmarketingservices.com/blog/ai-overviews
-- https://djsmarketingservices.com/blog/linkedin-dms
 - https://djsmarketingservices.com/blog/aeo
-- https://djsmarketingservices.com/blog/local-seo
-- https://djsmarketingservices.com/blog/youtube
-- https://djsmarketingservices.com/blog/boost365
 - https://djsmarketingservices.com/blog/zero-click-search
 
 CRITICAL EXTERNAL LINKS:
@@ -37,6 +32,7 @@ OLD URL REDIRECTS (should redirect, not 404):
 - https://djsmarketingservices.com/index.html
 - https://djsmarketingservices.com/blog.html
 - https://djsmarketingservices.com/playbook-access.html
+- https://djsmarketingservices.com/blog-pmax.html (should land on /blog)
 
 INFRASTRUCTURE:
 - https://djsmarketingservices.com/sitemap.xml
