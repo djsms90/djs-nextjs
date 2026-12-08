@@ -1,3 +1,5 @@
+import './playbook-access.css'
+
 export const metadata = {
   title: 'BOOST365© Playbook: The 5-Pillar Marketing System | DJS Marketing',
   description: 'Read the BOOST365© Marketing Playbook — the 5-pillar system (Branding, Optimization, Outreach, Sales Funnels, Tracking) used by niche service professionals to build consistent leads, convert prospects, and scale revenue.',
