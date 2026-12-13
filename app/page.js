@@ -20,7 +20,8 @@ const logos = [
   { src: '/logo-tpg.jpg',         alt: 'The Putnam Group', href: 'https://crosscountrymortgage.com/salem-or-3927/traci-putnam/' },
   { src: '/logo-unity-bar.jpg',   alt: 'San Diego Unity Bar', href: 'https://www.sdunitybar.com/' },
   { src: '/logo-aaba.jpg',        alt: 'Arab American Bar Association of San Diego', href: 'https://www.aabasandiego.com/' },
-  { src: '/logo-wallasigns.jpg',  alt: 'WallaSigns', href: 'https://wallasigns.com/' },
+  // No link: wallasigns.com currently shows a hosting "Account Suspended" page.
+  { src: '/logo-wallasigns.jpg',  alt: 'WallaSigns' },
   { src: '/logo-mk-group.jpg',    alt: 'MK Group Properties', href: 'https://www.corcoran.com/real-estate-agents/detail/agent/michael-klein/28724' },
   { src: '/logo-wellspring-law.webp', alt: 'Wellspring Law', href: 'https://www.wellspringlaw.com/' },
 ]
@@ -298,6 +299,17 @@ export default function Home() {
                 // The second copy only exists to make the scroll loop seamless,
                 // so it is hidden from screen readers and skipped by the Tab key.
                 const copy = i >= logos.length
+                if (!l.href) {
+                  return (
+                    <div
+                      key={i}
+                      className={copy ? 'logo-pill logo-pill-copy' : 'logo-pill'}
+                      aria-hidden={copy || undefined}
+                    >
+                      <Image src={l.src} alt={copy ? '' : l.alt} width={180} height={72} style={{ objectFit: 'contain', width: '180px', height: '72px' }} />
+                    </div>
+                  )
+                }
                 return (
                   <a
                     key={i}
