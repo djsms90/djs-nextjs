@@ -45,8 +45,13 @@ export default function SiteNav() {
   return (
     <>
       <nav ref={navRef} role="navigation" aria-label="Main navigation">
-        <Link href="/" aria-label="DJS Marketing Services home">
-          <Image src="/logo-nav-hq.jpg" alt="DJS Marketing Services" width={200} height={200} priority />
+        {/* The monogram stays an image; the company name is real text so it reads at any size. */}
+        <Link href="/" className="nav-brand" aria-label="DJS Marketing Services home">
+          <Image src="/logo-mark.png" alt="" width={332} height={320} priority />
+          <span className="nav-brand-name" aria-hidden="true">
+            <span className="nav-brand-djs">DJS</span>
+            <span className="nav-brand-sub">Marketing Services</span>
+          </span>
         </Link>
         <button
           className={`hamburger${open ? ' open' : ''}`}
