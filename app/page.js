@@ -26,54 +26,6 @@ const logos = [
   { src: '/logo-wellspring-law.webp', alt: 'Wellspring Law', href: 'https://www.wellspringlaw.com/' },
 ]
 
-const quizData = [
-  {
-    q: 'How consistent is your brand across all platforms: website, LinkedIn, Instagram, Google?',
-    opts: [
-      { label: 'Fully consistent: same look, voice, and message everywhere', val: 5 },
-      { label: 'Somewhat consistent, with a few gaps but mostly aligned', val: 3 },
-      { label: 'Inconsistent. Every platform looks and sounds different', val: 1 },
-      { label: "I haven't thought about this", val: 0 },
-    ],
-  },
-  {
-    q: 'When someone searches for what you do in your city, where do you show up?',
-    opts: [
-      { label: 'Top 3 on Google. I show up consistently', val: 5 },
-      { label: 'Page 1, but not top 3', val: 3 },
-      { label: 'Page 2 or further back', val: 1 },
-      { label: "I don't know where I rank", val: 0 },
-    ],
-  },
-  {
-    q: 'How are you currently generating new leads?',
-    opts: [
-      { label: 'Multiple channels: paid ads, organic, referrals, and content all working together', val: 5 },
-      { label: 'Mostly referrals. I depend on word of mouth', val: 3 },
-      { label: 'Occasionally running ads but no consistent system', val: 1 },
-      { label: "I'm not generating leads consistently", val: 0 },
-    ],
-  },
-  {
-    q: 'Do you have an automated follow-up system for leads?',
-    opts: [
-      { label: 'Yes: automated email sequences, retargeting, and nurture campaigns', val: 5 },
-      { label: 'Basic email follow-up but nothing automated', val: 3 },
-      { label: 'I follow up manually when I remember', val: 1 },
-      { label: 'No follow-up system at all', val: 0 },
-    ],
-  },
-  {
-    q: 'How are you currently measuring marketing performance?',
-    opts: [
-      { label: 'Full analytics dashboard. I track leads, conversions, cost per acquisition', val: 5 },
-      { label: 'Basic metrics: website traffic and social followers', val: 3 },
-      { label: 'I check occasionally but have no system', val: 1 },
-      { label: "I don't track marketing performance", val: 0 },
-    ],
-  },
-]
-
 export default function Home() {
   const [showQuiz, setShowQuiz] = useState(false)
 
@@ -143,64 +95,6 @@ export default function Home() {
       root.style.removeProperty('--hello-h')
     }
   }, [])
-
-  // Quiz step functions
-  const nextStep = (step) => {
-    const current = document.querySelector(`.quiz-step[data-step="${step}"]`)
-    const next = document.querySelector(`.quiz-step[data-step="${step + 1}"]`)
-    const result = document.querySelector('.quiz-result')
-    if (next) {
-      current?.classList.remove('active')
-      next.classList.add('active')
-      const bar = document.getElementById('quizProgressBar')
-      if (bar) bar.style.width = `${(step / 5) * 100}%`
-    } else if (result) {
-      current?.classList.remove('active')
-      result.classList.add('active')
-      const bar = document.getElementById('quizProgressBar')
-      if (bar) bar.style.width = '100%'
-      // Tally score
-      let total = 0
-      document.querySelectorAll('.quiz-option.selected').forEach(el => {
-        total += parseInt(el.dataset.value || '0')
-      })
-      const circle = document.querySelector('.score-num')
-      const tier = document.querySelector('.score-tier')
-      const msg = document.querySelector('.score-message')
-      if (circle) circle.textContent = total
-      if (tier && msg) {
-        if (total >= 20) { tier.textContent = '🏆 Marketing Leader'; msg.textContent = "You're firing on all cylinders. Let's talk about scaling what's working." }
-        else if (total >= 13) { tier.textContent = '📈 Growth Ready'; msg.textContent = "Strong foundation. A few strategic upgrades could unlock serious momentum." }
-        else if (total >= 6) { tier.textContent = '🔧 Tune-Up Needed'; msg.textContent = "Gaps in your system are costing you leads. Let's fix them." }
-        else { tier.textContent = '🚀 Starting Point'; msg.textContent = "You're leaving money on the table. The good news: the upside is massive." }
-      }
-      sessionStorage.setItem('quizDone', '1')
-    }
-  }
-
-  const prevStep = (step) => {
-    const current = document.querySelector(`.quiz-step[data-step="${step}"]`)
-    const prev = document.querySelector(`.quiz-step[data-step="${step - 1}"]`)
-    if (prev) {
-      current?.classList.remove('active')
-      prev.classList.add('active')
-      const bar = document.getElementById('quizProgressBar')
-      if (bar) bar.style.width = `${((step - 2) / 5) * 100}%`
-    }
-  }
-
-  const skipQuiz = () => {
-    const overlay = document.getElementById('quizOverlay')
-    overlay?.classList.remove('visible')
-    sessionStorage.setItem('quizDismissed', '1')
-  }
-
-  const selectOption = (stepEl, option) => {
-    stepEl.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'))
-    option.classList.add('selected')
-    const nextBtn = stepEl.querySelector('.quiz-btn')
-    if (nextBtn) nextBtn.removeAttribute('disabled')
-  }
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -603,56 +497,6 @@ export default function Home() {
 
       {/* QUIZ POPUP */}
       {showQuiz && <Quiz onClose={() => setShowQuiz(false)} />}
-      <div style={{display:'none'}} id="quizOverlay">
-        <div className="quiz-box">
-          <button className="quiz-close" id="quizClose" aria-label="Close marketing quiz">✕</button>
-          <div className="quiz-header">
-            <p className="q-eyebrow">Free Marketing Audit</p>
-            <h2>What&apos;s Your Marketing Score?</h2>
-            <p>5 questions. 60 seconds. See how your marketing stacks up.</p>
-          </div>
-          <div className="quiz-progress">
-            <div className="quiz-progress-bar" id="quizProgressBar" style={{ width:'0%' }} />
-          </div>
-          <div className="quiz-body">
-            {quizData.map((step, si) => (
-              <div key={si} className={`quiz-step ${si === 0 ? 'active' : ''}`} data-step={si + 1}>
-                <p className="quiz-q-num">Question {si + 1} of 5</p>
-                <p className="quiz-q-text">{step.q}</p>
-                <div className="quiz-options">
-                  {step.opts.map((opt, oi) => (
-                    <div
-                      key={oi}
-                      className="quiz-option"
-                      data-value={opt.val}
-                      onClick={(e) => {
-                        const stepEl = e.currentTarget.closest('.quiz-step')
-                        if (stepEl) selectOption(stepEl, e.currentTarget)
-                      }}
-                    >{opt.label}</div>
-                  ))}
-                </div>
-                <div className="quiz-nav">
-                  {si === 0
-                    ? <button className="quiz-btn-skip" onClick={skipQuiz}>Skip for now</button>
-                    : <button className="quiz-btn-skip" onClick={() => prevStep(si + 1)}>← Back</button>
-                  }
-                  <button className="quiz-btn" id={`q${si + 1}Next`} disabled onClick={() => nextStep(si + 1)}>
-                    {si === 4 ? 'See My Score →' : 'Next →'}
-                  </button>
-                </div>
-              </div>
-            ))}
-            <div className="quiz-result">
-              <div className="score-circle"><span className="score-num">0</span><span className="score-label">/ 25</span></div>
-              <p className="score-tier">Calculating...</p>
-              <p className="score-message" />
-              <a href="https://meetings-na2.hubspot.com/sweis" target="_blank" rel="noopener noreferrer" className="quiz-cta-btn">Book a Free Strategy Call →</a>
-              <button className="quiz-dismiss" onClick={() => { document.getElementById('quizOverlay')?.classList.remove('visible') }}>No thanks, I&apos;ll figure it out myself</button>
-            </div>
-          </div>
-        </div>
-      </div>
     </>
   )
 }

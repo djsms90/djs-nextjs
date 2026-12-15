@@ -30,7 +30,6 @@ export const metadata = {
   description: 'Done-for-you marketing systems that turn expertise into leads and revenue. SEO, ads, social & web design. Based in San Diego, serving clients worldwide.',
   keywords: 'digital marketing agency San Diego, SEO San Diego, paid ads agency, social media management, real estate marketing, BOOST365, Danny Sweis, DJS Marketing Services',
   authors: [{ name: 'Danny Sweis, DJS Marketing Services' }],
-  robots: 'index, follow',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -129,9 +128,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${bebas.variable} ${inter.variable}`}>
       <head>
-        {/* Preconnect to third-party origins for faster resource loading */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://connect.facebook.net" />
+        {/* No preconnect to Google or Meta: that would contact them before consent */}
         <link rel="dns-prefetch" href="https://meetings-na2.hubspot.com" />
         {/* Schema.org — Organization */}
         <script

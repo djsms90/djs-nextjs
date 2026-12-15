@@ -36,6 +36,7 @@ That last step also puts the post on `/blog`, in the homepage's latest posts, in
 | Sitemap and llms.txt | `app/sitemap.js`, `app/llms.txt/route.js` |
 | Styles | `app/globals.css` (nav height and brand colors are variables in `:root`) |
 | Quiz lead email | `app/api/quiz/route.js` (sends to marketing@djs90.com) |
+| Meta Pixel events (`Lead`, `BookCallClick`, `PlaybookClick`) | `lib/track.js` (the pixel itself loads in `components/ConsentManager.js`) |
 | Instagram feed | `app/api/instagram/` (token refreshed daily by the cron in `vercel.json`) |
 
 The intake forms are not in this repo: they live on website.djsmarketingservices.com and marketing.djsmarketingservices.com and submit to Formspree.

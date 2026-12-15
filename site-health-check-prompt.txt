@@ -33,6 +33,8 @@ OLD URL REDIRECTS (should redirect, not 404):
 - https://djsmarketingservices.com/blog.html
 - https://djsmarketingservices.com/playbook-access.html
 - https://djsmarketingservices.com/blog-pmax.html (should land on /blog)
+- https://djsmarketingservices.com/blog/pmax (should land on /blog)
+- https://djsmarketingservices.com/services/web-design (should land on /services/website-design)
 
 INFRASTRUCTURE:
 - https://djsmarketingservices.com/sitemap.xml
@@ -42,4 +44,6 @@ Also check the sitemap.xml for any URLs not in the list above, and test those to
 
 REPORTING:
 - If everything passes: short "All clear" summary with page count.
-- If ANY issues found: list each broken URL, what went wrong, and suggest a fix. Flag it as urgent.
+- If ANY issues found: list each broken URL, what went wrong, and suggest a fix.
+- Call it URGENT only if a page in sitemap.xml, the playbook form or the booking link is down. Label anything else "minor".
+- If the network blocks a check, say it was not checked. Do not report it as broken.

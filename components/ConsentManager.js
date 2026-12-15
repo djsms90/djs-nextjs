@@ -1,13 +1,15 @@
 'use client'
 import { useEffect, useState, useCallback, useRef } from 'react'
 import Link from 'next/link'
+import { eventForLink, trackMeta } from '../lib/track'
 
 /*
   Cookie consent + CCPA "Do Not Sell or Share" handling.
 
-  - US and everywhere else outside Europe: opt-out. Google Analytics and the
+  - California and EEA / UK / Switzerland: opt-in. Nothing loads until the
+    visitor clicks Accept. (The list lives in app/api/geo/route.js.)
+  - Everywhere else: opt-out. Google Analytics and the
     Meta Pixel load right away, a notice explains that, and the visitor can opt out.
-  - EEA / UK / Switzerland: opt-in. Nothing loads until the visitor clicks Accept.
   - Global Privacy Control (browser "do not track me" signal) is always honored
     as an opt-out, as California law requires.
   - The footer link "Do Not Sell or Share My Personal Information" reopens this
@@ -22,15 +24,19 @@ export const OPEN_EVENT = 'djs:privacy-choices'
 function readChoice() {
   try {
     const v = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null')
-    return v && (v.choice === 'granted' || v.choice === 'denied') ? v.choice : null
+    if (v?.choice === 'denied') return 'denied'
+    // Before v2, "Got It" on the California notice was saved as granted. That was
+    // not an opt-in, so those visitors are asked again. Opt-outs are always kept.
+    return v?.choice === 'granted' && v.v === 2 ? 'granted' : null
   } catch { return null }
 }
 
 function saveChoice(choice) {
-  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ choice, ts: Date.now() })) } catch {}
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ choice, v: 2, ts: Date.now() })) } catch {}
 }
 
 function loadTrackers() {
+  window.__djsTrackingOff = false
   if (window.__djsTrackersLoaded) {
     window[`ga-disable-${GA_ID}`] = false
     window.gtag?.('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' })
@@ -56,11 +62,15 @@ function loadTrackers() {
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  // Turn off Meta's automatic button and form tracking: it kept sending clicks
+  // after an opt-out. Only PageView and the events in lib/track.js are sent.
+  window.fbq('set', 'autoConfig', false, PIXEL_ID)
   window.fbq('init', PIXEL_ID)
   window.fbq('track', 'PageView')
 }
 
 function disableTrackers() {
+  window.__djsTrackingOff = true
   window[`ga-disable-${GA_ID}`] = true
   window.gtag?.('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
   window.fbq?.('consent', 'revoke')
@@ -78,6 +88,7 @@ export default function ConsentManager() {
   // mode: null (hidden) | 'notice' (US opt-out) | 'optin' (Europe) | 'prefs' (footer link)
   const [mode, setMode] = useState(null)
   const [choice, setChoice] = useState(null)
+  const [trackingOn, setTrackingOn] = useState(false) // shown in the 'prefs' panel
   const bannerRef = useRef(null)
 
   // While the banner is open, pad the bottom of the page by its height
@@ -121,9 +132,24 @@ export default function ConsentManager() {
   }, [])
 
   useEffect(() => {
-    const open = () => { setChoice(readChoice()); setMode('prefs') }
+    const open = () => { 
+      setChoice(readChoice())
+      setTrackingOn(Boolean(window.__djsTrackersLoaded) && !window[`ga-disable-${GA_ID}`])
+      setMode('prefs')
+    }
     window.addEventListener(OPEN_EVENT, open)
     return () => window.removeEventListener(OPEN_EVENT, open)
+  }, [])
+
+  // Booking and playbook links appear on many pages, so listen once here.
+  useEffect(() => {
+    const onClick = (e) => {
+      const link = e.target instanceof Element ? e.target.closest('a[href]') : null
+      const event = link && eventForLink(link.href)
+      if (event) trackMeta(event)
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
   }, [])
 
   const allow = useCallback(() => {
@@ -164,7 +190,7 @@ export default function ConsentManager() {
               <p>
                 {gpcOn
                   ? 'Your browser is sending a Global Privacy Control signal, so analytics and advertising tracking are off. '
-                  : choice === 'denied'
+                  : !trackingOn
                     ? 'Analytics and advertising tracking are currently off. '
                     : 'Analytics and advertising tracking (Google Analytics, Meta Pixel) are currently on. '}
                 We do not sell your personal information for money. Opting out also stops sharing for targeted advertising.{' '}
@@ -183,7 +209,7 @@ export default function ConsentManager() {
             <button type="button" className="consent-btn consent-btn-primary" onClick={deny}>Reject</button>
           </>)}
           {mode === 'prefs' && (<>
-            {!gpcOn && choice === 'denied' && (
+            {!gpcOn && !trackingOn && (
               <button type="button" className="consent-btn consent-btn-secondary" onClick={allow}>Allow Tracking</button>
             )}
             {choice !== 'denied' && !gpcOn && (
