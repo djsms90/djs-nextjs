@@ -97,7 +97,7 @@ const faqs = [
   },
   {
     q: 'Is the playbook actually free?',
-    a: 'Yes. There is no charge, no credit card required, and no hidden upsell inside the playbook itself. You enter your name and email, and we send it immediately. You will receive occasional marketing emails from DJS Marketing Services, which you can opt out of at any time.',
+    a: 'Yes. There is no charge, no credit card required, and no hidden upsell inside the playbook itself. You fill out a short form with your contact details, and we send it immediately. If you choose to get marketing emails from DJS Marketing Services, you can opt out at any time.',
   },
   {
     q: 'How is this different from other marketing guides?',
