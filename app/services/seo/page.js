@@ -281,8 +281,8 @@ export default function SeoServicePage() {
               <li className={styles.step}><p className={styles.stepNum}>04</p><h3 className={styles.h3}>Measure and compound</h3><p>Tracking shows what&apos;s working. We double down on it.</p></li>
             </ol>
             <p className={styles.p} style={{ marginTop: 28 }}>
-              Want proof? 1M+ YouTube views for a probate real estate professional. 90%+ agent retention for
-              a national designation program. See the full <Link href="/#results">client results</Link>.
+              Want proof? 1M+ YouTube views on a probate real estate professional&apos;s channel. 90%+ member
+              retention in a national designation program&apos;s Masterclub. See the full <Link href="/#results">client results</Link>.
             </p>
           </div>
         </section>
