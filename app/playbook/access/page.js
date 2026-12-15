@@ -45,7 +45,7 @@ const pillars = [
       },
       {
         title: '30-60-90 Day Visibility Plan',
-        desc: 'When your content becomes consistent and keyword-optimized across platforms, domain authority and search performance improve within weeks. Clients see measurable results in the first 90 days.',
+        desc: 'When your content becomes consistent and keyword-optimized across platforms, domain authority and search performance improve within weeks. We set up tracking from the start, so you can see what is working.',
         note: null,
       },
     ],

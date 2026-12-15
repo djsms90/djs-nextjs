@@ -207,7 +207,7 @@ export default function AboutPage() {
           <div className={styles.cards}>
             <div className={styles.card}>
               <h3 className={styles.h3}>Real estate</h3>
-              <p>1M+ YouTube views for a probate real estate professional. <Link href="/industries/real-estate" className={styles.inlineLink}>See real estate marketing</Link>.</p>
+              <p>1M+ YouTube views on a probate real estate professional&apos;s channel. <Link href="/industries/real-estate" className={styles.inlineLink}>See real estate marketing</Link>.</p>
             </div>
             <div className={styles.card}>
               <h3 className={styles.h3}>Legal</h3>

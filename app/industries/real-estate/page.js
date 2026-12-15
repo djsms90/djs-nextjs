@@ -67,11 +67,11 @@ const content = {
   proof: [
     {
       t: '1M+ views, probate real estate',
-      d: 'A probate real estate professional had the expertise but no system to scale it. We built an educational video strategy and optimized every upload for search. Result: 8,000+ subscribers, over a million views, and YouTube is now her #1 source of inbound clients. Zero cold outreach.',
+      d: 'A probate real estate professional had the expertise but no system to scale it. We built an educational video strategy and optimized every upload for search. The channel now has 8,000+ subscribers and over a million total views, and YouTube is her #1 source of inbound clients. Zero cold outreach.',
     },
     {
-      t: '90%+ retention, national designation program',
-      d: 'A national real estate designation program needed its marketing rebuilt: funnels, automated campaigns, standardized systems and AEO positioning. We documented, automated and scaled it. Result: 90%+ agent retention and nationwide visibility.',
+      t: '90%+ Masterclub retention, national designation program',
+      d: 'A national real estate designation program needed its marketing rebuilt: funnels, automated campaigns, standardized systems and AEO positioning. We documented, automated and scaled it. Result: 90%+ member retention in its Masterclub and nationwide visibility.',
     },
   ],
   clients:

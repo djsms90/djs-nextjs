@@ -153,8 +153,8 @@ export default function Home() {
           </div>
           <div className="hero-card">
             <p className="card-label">Client Results</p>
-            <div className="hero-stat"><div className="stat-num">1M+</div><div className="stat-desc">YouTube Views Generated for Clients</div></div>
-            <div className="hero-stat"><div className="stat-num">90%+</div><div className="stat-desc">Agent Retention for National Designation Program</div></div>
+            <div className="hero-stat"><div className="stat-num">1M+</div><div className="stat-desc">YouTube Views on a Client&apos;s Channel</div></div>
+            <div className="hero-stat"><div className="stat-num">90%+</div><div className="stat-desc">Member Retention in a National Designation Program&apos;s Masterclub</div></div>
             <div className="hero-stat"><div className="stat-num stat-label">Client Wins</div><div className="stat-desc">Visibility. Referrals. Appointments. Listings.</div></div>
           </div>
         </div>
@@ -259,14 +259,14 @@ export default function Home() {
             <div className="result-card">
               <div className="r-stat">1M+</div>
               <h3>YouTube Views, Probate Real Estate</h3>
-              <p>A probate real estate professional had the expertise but no system to scale it. We built an AI-powered content strategy, created educational video content, and optimized every upload for search. The result: 8,000+ subscribers and over a million total views.</p>
+              <p>A probate real estate professional had the expertise but no system to scale it. We built an AI-powered content strategy, created educational video content, and optimized every upload for search. The channel now has 8,000+ subscribers and over a million total views.</p>
               <div className="result-lead">→ YouTube is now her #1 source of inbound clients, zero cold outreach</div>
             </div>
             <div className="result-card">
               <div className="r-stat">90%+</div>
               <h3>Full System Build, National Designation Program</h3>
               <p>A national real estate designation program needed everything rebuilt: sales funnels, automated marketing campaigns, standardized systems, and AI-powered AEO positioning across the country. We documented, automated, and scaled their entire operation.</p>
-              <div className="result-lead">→ 90%+ agent retention. Nationwide visibility. More agents staying = more recurring program revenue.</div>
+              <div className="result-lead">→ 90%+ member retention in its Masterclub. Nationwide visibility. More members staying = more recurring program revenue.</div>
             </div>
             <div className="result-card">
               <div className="r-stat">End-to-End</div>
