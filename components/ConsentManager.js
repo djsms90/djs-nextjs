@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState, useCallback, useRef } from 'react'
 import Link from 'next/link'
+import { eventForLink, trackMeta } from '../lib/track'
 
 /*
   Cookie consent + CCPA "Do Not Sell or Share" handling.
@@ -35,6 +36,7 @@ function saveChoice(choice) {
 }
 
 function loadTrackers() {
+  window.__djsTrackingOff = false
   if (window.__djsTrackersLoaded) {
     window[`ga-disable-${GA_ID}`] = false
     window.gtag?.('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' })
@@ -60,11 +62,15 @@ function loadTrackers() {
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  // Turn off Meta's automatic button and form tracking: it kept sending clicks
+  // after an opt-out. Only PageView and the events in lib/track.js are sent.
+  window.fbq('set', 'autoConfig', false, PIXEL_ID)
   window.fbq('init', PIXEL_ID)
   window.fbq('track', 'PageView')
 }
 
 function disableTrackers() {
+  window.__djsTrackingOff = true
   window[`ga-disable-${GA_ID}`] = true
   window.gtag?.('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
   window.fbq?.('consent', 'revoke')
@@ -133,6 +139,17 @@ export default function ConsentManager() {
     }
     window.addEventListener(OPEN_EVENT, open)
     return () => window.removeEventListener(OPEN_EVENT, open)
+  }, [])
+
+  // Booking and playbook links appear on many pages, so listen once here.
+  useEffect(() => {
+    const onClick = (e) => {
+      const link = e.target instanceof Element ? e.target.closest('a[href]') : null
+      const event = link && eventForLink(link.href)
+      if (event) trackMeta(event)
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
   }, [])
 
   const allow = useCallback(() => {

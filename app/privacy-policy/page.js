@@ -33,7 +33,7 @@ export default function PrivacyPolicy() {
 • Quiz answers and score
 • Business information you choose to share, such as your goals, budget, and current marketing
 
-When cookies are permitted (see Section 6), we also automatically collect device and usage information, including browser type, IP address, pages visited, and time spent on our site, through Google Analytics and the Meta Pixel.`
+When cookies are permitted (see Section 6), we also automatically collect device and usage information, including browser type, IP address, pages visited, time spent on our site, and actions such as completing our quiz or clicking to book a call or get the playbook, through Google Analytics and the Meta Pixel. We do not send your name, contact details, or quiz answers to Meta through these events.`
           },
           {
             title: '2. How We Use Your Information',
@@ -50,7 +50,7 @@ We will only contact you for purposes related to the services you expressed inte
             title: '3. How We Share Your Information',
             body: `We do not sell your personal information for money, and we do not trade or rent it to third parties for their own marketing purposes.
 
-Our website uses the Meta Pixel and Google Analytics. When these tools are active, device and usage information (such as IP address, cookie identifiers, and pages visited) is disclosed to Meta and Google to measure our advertising and show you relevant ads on other platforms. Under California law this may be considered "sharing" personal information for cross-context behavioral advertising. You can opt out at any time (see Sections 4 and 6).
+Our website uses the Meta Pixel and Google Analytics. When these tools are active, device and usage information (such as IP address, cookie identifiers, and pages visited) is disclosed to Meta and Google to measure our advertising and show you relevant ads on other platforms, including ads to people who have visited our site. Under California law this may be considered "sharing" personal information for cross-context behavioral advertising. You can opt out at any time (see Sections 4 and 6).
 
 We also use service providers that receive or process your information so we can run our website and respond to you:
 

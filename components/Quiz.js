@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { trackMeta } from '../lib/track'
 
 const BOOKING_URL = 'https://meetings-na2.hubspot.com/sweis'
 
@@ -130,6 +131,7 @@ export default function Quiz({ onClose }) {
     }
     if (!ok) { setStatus('failed'); return }
     setStatus('sent')
+    trackMeta('Lead')
     window.open(BOOKING_URL, '_blank', 'noopener')
   }
 
