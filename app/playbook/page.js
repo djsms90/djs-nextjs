@@ -182,10 +182,10 @@ export default function PlaybookPage() {
               >
                 Complete Your Free Download{"\u00a0"}→
               </a>
-              <p className="pb-card-note">Opens a quick form. Takes 30 seconds.</p>
+              <p className="pb-card-note">Opens a short form in a new tab.</p>
               <div className="pb-secure">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="#0467b1" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-                Your information is secure and will never be shared.
+                <span>See how we use your information in our <a href="/privacy-policy" style={{ color: "var(--blue)", textDecoration: "underline" }}>Privacy Policy</a>.</span>
               </div>
             </div>
           </div>

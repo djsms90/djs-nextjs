@@ -3,6 +3,16 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // Basic browser protections on every page
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+      {
         // Cache static assets (images, fonts, icons) for 1 year
         source: '/:all*(svg|jpg|jpeg|png|webp|ico|woff|woff2)',
         headers: [
@@ -37,6 +47,9 @@ const nextConfig = {
       { source: '/pillar3-outreach.html', destination: '/#services', permanent: true },
       { source: '/pillar4-sales.html', destination: '/#services', permanent: true },
       { source: '/pillar5-tracking.html', destination: '/#services', permanent: true },
+      // Short placeholder posts removed in Oct 2026
+      { source: '/blog/:slug(pmax|linkedin-dms|local-seo|youtube|boost365)', destination: '/blog', permanent: true },
+      { source: '/services/web-design', destination: '/services/website-design', permanent: true },
       { source: '/playbook-access.html', destination: '/playbook/access', permanent: true },
     ]
   },

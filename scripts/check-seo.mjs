@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 // external booking links. Override only when deliberately checking another host.
 const base = (process.env.SEO_CHECK_BASE_URL || 'http://127.0.0.1:3000').replace(/\/$/, '')
 const site = 'https://djsmarketingservices.com'
-// Unfinished stub articles removed in Oct 2026; they must stay 404 and unlinked.
+// Unfinished stub articles removed in Oct 2026; they must redirect to /blog and stay unlinked.
 const excluded = ['/blog/linkedin-dms', '/blog/pmax', '/blog/youtube', '/blog/local-seo', '/blog/boost365']
 const updated = ['/blog/aeo', '/blog/geo-vs-seo', '/blog/ai-overviews', '/blog/zero-click-search']
 const services = ['/services/seo', '/services/website-design']
@@ -92,7 +92,8 @@ for (const path of services) {
 }
 for (const path of excluded) {
   const response = await fetch(`${base}${path}`, { redirect: 'manual' })
-  assert.equal(response.status, 404, `${path}: removed stub article should return 404`)
+  assert.equal(response.status, 308, `${path}: removed stub article should redirect`)
+  assert.equal(new URL(response.headers.get('location'), base).pathname, '/blog', `${path}: should redirect to /blog`)
   for (const [from, html] of documents) {
     assert.ok(!html.includes(`href="${path}"`), `${from}: links to removed article ${path}`)
   }
@@ -108,6 +109,11 @@ assert.ok(question, 'Missing new FAQ in structured data')
 const visibleHome = home.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
   .replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')
 assert.ok(visibleHome.includes(question.acceptedAnswer.text), 'FAQ markup does not match visible answer')
+const missing = await fetch(`${base}/this-page-does-not-exist`)
+const missingHtml = await missing.text()
+assert.equal(missing.status, 404, 'Unknown pages must return 404')
+assert.equal([...missingHtml.matchAll(/<title>/g)].length, 1, '404 page must have one title')
+assert.ok(!/content="index/.test(missingHtml), '404 page must not ask to be indexed')
 const robots = await page('/robots.txt')
 assert.match(robots, /User-agent:\s*\*/)
 assert.ok(robots.includes(`${site}/sitemap.xml`))

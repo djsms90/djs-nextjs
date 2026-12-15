@@ -9,7 +9,7 @@ export const metadata = {
 }
 
 export default function Terms() {
-  const updated = 'May 25, 2026'
+  const updated = 'December 15, 2026'
 
   return (
     <>
@@ -51,7 +51,7 @@ Results mentioned on this website (including case studies and statistics) repres
           },
           {
             title: '5. Free Resources & Downloads',
-            body: `Free resources offered on this site, including the BOOST365© Marketing Playbook, are provided for educational purposes. By downloading or accessing these resources, you agree to receive marketing communications from DJS Marketing Services, which you may opt out of at any time.
+            body: `Free resources offered on this site, including the BOOST365© Marketing Playbook, are provided for educational purposes. Downloading or accessing these resources does not require you to accept marketing. We will send you marketing communications only if you choose to receive them, and you may unsubscribe at any time.
 
 These resources are for personal and business use only and may not be resold, redistributed, or repackaged without written permission.`
           },

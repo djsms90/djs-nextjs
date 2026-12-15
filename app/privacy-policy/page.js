@@ -9,7 +9,7 @@ export const metadata = {
 }
 
 export default function PrivacyPolicy() {
-  const updated = 'September 25, 2026'
+  const updated = 'December 15, 2026'
 
   return (
     <>
@@ -19,17 +19,19 @@ export default function PrivacyPolicy() {
         <h1 style={{ fontFamily:"var(--font-bebas), 'Bebas Neue', sans-serif", fontSize:'clamp(40px,6vw,72px)', color:'#111', marginBottom:'8px', lineHeight:'1' }}>Privacy Policy</h1>
         <p style={{ fontSize:'14px', color:'var(--text-light)', marginBottom:'48px' }}>Last updated: {updated}</p>
 
-        <p style={{ fontSize:'16px', marginBottom:'32px', color:'#444' }}>DJS Marketing Services (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit <strong>djsmarketingservices.com</strong> and interact with our services.</p>
+        <p style={{ fontSize:'16px', marginBottom:'32px', color:'#444' }}>DJS Marketing Services (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit <strong>djsmarketingservices.com</strong>, use our intake forms at website.djsmarketingservices.com and marketing.djsmarketingservices.com, or otherwise interact with our services.</p>
 
         {[
           {
             title: '1. Information We Collect',
-            body: `We may collect the following personal information when you voluntarily provide it through our website forms, marketing quiz, or contact requests:
+            body: `We may collect the following personal information when you voluntarily provide it through our website forms, intake forms, marketing quiz, booking page, playbook download, newsletter signup, or contact requests:
 
 • Full name
 • Email address
 • Phone number
-• Business information you choose to share
+• Mailing address, city, and state (playbook and newsletter forms)
+• Quiz answers and score
+• Business information you choose to share, such as your goals, budget, and current marketing
 
 When cookies are permitted (see Section 6), we also automatically collect device and usage information, including browser type, IP address, pages visited, and time spent on our site, through Google Analytics and the Meta Pixel.`
           },
@@ -50,7 +52,14 @@ We will only contact you for purposes related to the services you expressed inte
 
 Our website uses the Meta Pixel and Google Analytics. When these tools are active, device and usage information (such as IP address, cookie identifiers, and pages visited) is disclosed to Meta and Google to measure our advertising and show you relevant ads on other platforms. Under California law this may be considered "sharing" personal information for cross-context behavioral advertising. You can opt out at any time (see Sections 4 and 6).
 
-We may share your information with trusted service providers who assist us in operating our website and conducting business (e.g., HubSpot CRM, email providers), provided those parties agree to keep your information confidential.
+We also use service providers that receive or process your information so we can run our website and respond to you:
+
+• HubSpot: call booking, the playbook download and newsletter forms, and customer records
+• Formspree: delivers our website and marketing intake forms to us
+• Our email provider: delivers quiz results and your messages to us
+• Vercel and Replit: host our website and intake forms
+
+These providers handle information under their own terms and privacy policies.
 
 We may also disclose your information when required by law or to protect the rights, property, or safety of DJS Marketing Services or others.`
           },
@@ -83,9 +92,12 @@ Our lawful basis for processing your data is your consent: for information you s
 
 How these cookies are handled depends on where you are:
 
-• Visitors in the European Economic Area, United Kingdom, and Switzerland: analytics and advertising cookies are only set after you click Accept on our cookie banner.
-• All other visitors, including the United States: these cookies are active by default, and you can opt out using the cookie banner or the "Do Not Sell or Share My Personal Information" link in the footer.
+• Visitors in California, the European Economic Area, the United Kingdom, and Switzerland: analytics and advertising cookies are only set after you click Accept on our cookie banner.
+• All other visitors, including the rest of the United States: these cookies are active by default, and you can opt out using the cookie banner or the "Do Not Sell or Share My Personal Information" link in the footer.
 • If your browser sends a Global Privacy Control signal, these cookies are turned off automatically.
+• Do Not Track: we do not respond to the older "Do Not Track" browser setting, because there is no common standard for it. Use Global Privacy Control or the footer link instead.
+
+We estimate your location from your IP address to decide which of these applies. When these tools are active, Google and Meta may collect information about your online activities over time and across different websites.
 
 When you opt out, we disable these tools and remove the cookies they set. You can change your choice at any time from the footer link. You can also block cookies through your browser settings.`
           },

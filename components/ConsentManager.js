@@ -5,9 +5,10 @@ import Link from 'next/link'
 /*
   Cookie consent + CCPA "Do Not Sell or Share" handling.
 
-  - US and everywhere else outside Europe: opt-out. Google Analytics and the
+  - California and EEA / UK / Switzerland: opt-in. Nothing loads until the
+    visitor clicks Accept. (The list lives in app/api/geo/route.js.)
+  - Everywhere else: opt-out. Google Analytics and the
     Meta Pixel load right away, a notice explains that, and the visitor can opt out.
-  - EEA / UK / Switzerland: opt-in. Nothing loads until the visitor clicks Accept.
   - Global Privacy Control (browser "do not track me" signal) is always honored
     as an opt-out, as California law requires.
   - The footer link "Do Not Sell or Share My Personal Information" reopens this
@@ -22,12 +23,15 @@ export const OPEN_EVENT = 'djs:privacy-choices'
 function readChoice() {
   try {
     const v = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null')
-    return v && (v.choice === 'granted' || v.choice === 'denied') ? v.choice : null
+    if (v?.choice === 'denied') return 'denied'
+    // Before v2, "Got It" on the California notice was saved as granted. That was
+    // not an opt-in, so those visitors are asked again. Opt-outs are always kept.
+    return v?.choice === 'granted' && v.v === 2 ? 'granted' : null
   } catch { return null }
 }
 
 function saveChoice(choice) {
-  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ choice, ts: Date.now() })) } catch {}
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ choice, v: 2, ts: Date.now() })) } catch {}
 }
 
 function loadTrackers() {
@@ -78,6 +82,7 @@ export default function ConsentManager() {
   // mode: null (hidden) | 'notice' (US opt-out) | 'optin' (Europe) | 'prefs' (footer link)
   const [mode, setMode] = useState(null)
   const [choice, setChoice] = useState(null)
+  const [trackingOn, setTrackingOn] = useState(false) // shown in the 'prefs' panel
   const bannerRef = useRef(null)
 
   // While the banner is open, pad the bottom of the page by its height
@@ -121,7 +126,11 @@ export default function ConsentManager() {
   }, [])
 
   useEffect(() => {
-    const open = () => { setChoice(readChoice()); setMode('prefs') }
+    const open = () => { 
+      setChoice(readChoice())
+      setTrackingOn(Boolean(window.__djsTrackersLoaded) && !window[`ga-disable-${GA_ID}`])
+      setMode('prefs')
+    }
     window.addEventListener(OPEN_EVENT, open)
     return () => window.removeEventListener(OPEN_EVENT, open)
   }, [])
@@ -164,7 +173,7 @@ export default function ConsentManager() {
               <p>
                 {gpcOn
                   ? 'Your browser is sending a Global Privacy Control signal, so analytics and advertising tracking are off. '
-                  : choice === 'denied'
+                  : !trackingOn
                     ? 'Analytics and advertising tracking are currently off. '
                     : 'Analytics and advertising tracking (Google Analytics, Meta Pixel) are currently on. '}
                 We do not sell your personal information for money. Opting out also stops sharing for targeted advertising.{' '}
@@ -183,7 +192,7 @@ export default function ConsentManager() {
             <button type="button" className="consent-btn consent-btn-primary" onClick={deny}>Reject</button>
           </>)}
           {mode === 'prefs' && (<>
-            {!gpcOn && choice === 'denied' && (
+            {!gpcOn && !trackingOn && (
               <button type="button" className="consent-btn consent-btn-secondary" onClick={allow}>Allow Tracking</button>
             )}
             {choice !== 'denied' && !gpcOn && (
