@@ -29,7 +29,7 @@ export default function PrivacyPolicy() {
 • Full name
 • Email address
 • Phone number
-• Mailing address, city, and state (playbook and newsletter forms)
+• Mailing address, city, and state (playbook form)
 • Quiz answers and score
 • Business information you choose to share, such as your goals, budget, and current marketing
 
